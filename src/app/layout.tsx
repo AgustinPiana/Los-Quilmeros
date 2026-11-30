@@ -1,6 +1,7 @@
 import type {Metadata} from 'next'
 import {Libre_Baskerville, Montserrat} from 'next/font/google'
 import './globals.css'
+import Revelar from '@/components/Revelar'
 
 const baskerville = Libre_Baskerville({
   subsets: ['latin'],
@@ -56,7 +57,10 @@ export default function RootLayout({children}: {children: React.ReactNode}) {
           dangerouslySetInnerHTML={{__html: JSON.stringify(datosEstructurados)}}
         />
       </head>
-      <body className={`${baskerville.variable} ${montserrat.variable}`}>{children}</body>
+      <body className={`${baskerville.variable} ${montserrat.variable}`}>
+        {children}
+        <Revelar />
+      </body>
     </html>
   )
 }
