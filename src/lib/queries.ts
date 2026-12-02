@@ -122,7 +122,7 @@ export async function getAutoridades() {
 
 // ---------- Biblioteca digital ----------
 
-const CAMPOS_DOCUMENTO = `titulo, "slug": slug.current, autor, anio, tipo, linkDrive, tapa, fechaCarga`
+const CAMPOS_DOCUMENTO = `titulo, "slug": slug.current, autor, anio, tipo, linkDrive, tapa, fechaCarga, "localidad": localidad->clave`
 
 // Los últimos documentos cargados, para la home.
 export async function getDocumentosRecientes(cantidad = 4) {
@@ -146,9 +146,21 @@ export async function getDocumentosTodos() {
 export async function getDocumentoPorSlug(slug: string) {
   return client.fetch(
     `*[_type == "documentoBiblioteca" && slug.current == $slug][0]{
-      ${CAMPOS_DOCUMENTO}, descripcion, "localidad": localidad->clave
+      ${CAMPOS_DOCUMENTO}, descripcion
     }`,
     {slug},
+    SIN_CACHE
+  )
+}
+
+// Cantidad de episodios y el último, para presentar el podcast como colección de la biblioteca.
+export async function getResumenPodcast() {
+  return client.fetch(
+    `{
+      "cantidad": count(*[_type == "episodio" && defined(slug.current)]),
+      "ultimo": *[_type == "episodio" && defined(slug.current)] | order(fecha desc)[0]{titulo, numero}
+    }`,
+    {},
     SIN_CACHE
   )
 }

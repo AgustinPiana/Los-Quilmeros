@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import InstitucionesAmigas from './InstitucionesAmigas'
+import {MAIL_ASOCIACION} from '@/lib/contacto'
 
 export default function Footer() {
   return (
@@ -26,9 +27,9 @@ export default function Footer() {
               <li><a href="/#publicaciones">Publicaciones</a></li>
               <li><a href="/#efemerides">Efemérides</a></li>
               <li><a href="/localidades">Mapa de las localidades</a></li>
-              <li><a href="/biblioteca">Biblioteca digital</a></li>
+              <li><a href="/biblioteca">Biblioteca Digital</a></li>
               <li><a href="/galeria">Galería</a></li>
-              <li><a href="/podcast">Podcast</a></li>
+              <li><a href="/biblioteca/podcast">Podcast</a></li>
               <li><a href="/biblioteca/el-quilmero">Archivo El Quilmero</a></li>
             </ul>
           </div>
@@ -55,7 +56,9 @@ export default function Footer() {
                   WhatsApp
                 </a>
               </li>
-              <li>Correo de la asociación</li>
+              <li>
+                {MAIL_ASOCIACION ? <a href={`mailto:${MAIL_ASOCIACION}`}>{MAIL_ASOCIACION}</a> : 'Correo de la asociación'}
+              </li>
               <li>Quilmes, Buenos Aires</li>
             </ul>
           </div>

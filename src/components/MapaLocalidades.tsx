@@ -110,19 +110,6 @@ export default function MapaLocalidades({fichas}: {fichas: FichaLocalidad[]}) {
           })}
         </svg>
 
-        <div className="mapa-lista" role="group" aria-label="Localidades">
-          {mapa.localidades.map((l) => (
-            <button
-              key={l.clave}
-              className={elegida === l.clave ? 'activo' : ''}
-              onClick={() => elegir(l.clave)}
-              onMouseEnter={() => setEncima(l.clave)}
-              onMouseLeave={() => setEncima(null)}
-            >
-              {l.nombre}
-            </button>
-          ))}
-        </div>
         <p className="mapa-fuente">
           Límites de localidades: ©{' '}
           <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">
@@ -145,7 +132,12 @@ export default function MapaLocalidades({fichas}: {fichas: FichaLocalidad[]}) {
         ) : (
           <article className="ficha" key={localidad.clave}>
             <div className="ficha-etiqueta">Localidad</div>
-            <h2>{localidad.nombre}</h2>
+            <div className="ficha-titulo">
+              <h2>{localidad.nombre}</h2>
+              <a className="boton-secundario boton-chico" href={`/biblioteca?localidad=${localidad.clave}#documentos`}>
+                Bibliografía de {localidad.nombre}
+              </a>
+            </div>
             {ficha?.fundacion && (
               <div className="ficha-fundacion">
                 Fundación: <strong>{ficha.fundacion}</strong>
@@ -247,7 +239,7 @@ export default function MapaLocalidades({fichas}: {fichas: FichaLocalidad[]}) {
                 <ul>
                   {ficha.episodios.map((e) => (
                     <li key={e.slug}>
-                      <a href={`/podcast/${e.slug}`}>
+                      <a href={`/biblioteca/podcast/${e.slug}`}>
                         {e.numero ? <span className="ficha-dato">Episodio {e.numero}</span> : null}
                         {e.titulo}
                       </a>

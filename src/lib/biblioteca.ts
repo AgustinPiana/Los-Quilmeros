@@ -21,5 +21,6 @@ export function paraEstante(d: any) {
     tipo: d.tipo || undefined,
     tipoNombre: nombreTipo(d.tipo),
     tapa: urlTapa(d),
+    localidad: d.localidad || undefined,
   }
 }

@@ -6,7 +6,7 @@ import {getEpisodios} from '@/lib/queries'
 import {fechaEpisodio, idYoutube, imagenEpisodio, resumenEpisodio} from '@/lib/podcast'
 
 export const metadata: Metadata = {
-  title: 'Podcast — Asociación Los Quilmeros',
+  title: 'Podcast — Biblioteca Digital — Asociación Los Quilmeros',
   description: 'El podcast de la Asociación Los Quilmeros: charlas sobre la historia del partido de Quilmes.',
 }
 
@@ -19,6 +19,9 @@ export default async function PodcastPage() {
       <Header />
       <section className="section podcast-page">
         <div className="wrap">
+          <a className="volver" href="/biblioteca">
+            ← Biblioteca Digital
+          </a>
           <div className="section-head">
             <h2>Podcast</h2>
           </div>
@@ -45,7 +48,7 @@ export default async function PodcastPage() {
                   const id = idYoutube(ep.linkYoutube)
                   const img = imagenEpisodio(ep, 480) || (id ? `https://i.ytimg.com/vi/${id}/mqdefault.jpg` : null)
                   return (
-                    <a className="ep-item" href={`/podcast/${ep.slug}`} key={ep.slug}>
+                    <a className="ep-item" href={`/biblioteca/podcast/${ep.slug}`} key={ep.slug}>
                       <div className="ep-item-img">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         {img && <img src={img} alt="" loading="lazy" />}

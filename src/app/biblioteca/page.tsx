@@ -2,19 +2,20 @@ import type {Metadata} from 'next'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import BibliotecaBuscador from '@/components/BibliotecaBuscador'
-import {getDocumentosTodos, getCantidadArchivo} from '@/lib/queries'
+import {getDocumentosTodos, getCantidadArchivo, getResumenPodcast} from '@/lib/queries'
 import {paraEstante} from '@/lib/biblioteca'
 
 export const metadata: Metadata = {
-  title: 'Biblioteca digital — Asociación Los Quilmeros',
+  title: 'Biblioteca Digital — Asociación Los Quilmeros',
   description:
     'Libros, revistas y documentos sobre la historia de Quilmes, digitalizados y de libre acceso. Incluye el archivo completo de "El Quilmero".',
 }
 
 export default async function BibliotecaPage() {
-  const [documentos, cantidadArchivo] = await Promise.all([
+  const [documentos, cantidadArchivo, podcast] = await Promise.all([
     getDocumentosTodos().catch(() => []),
     getCantidadArchivo().catch(() => 0),
+    getResumenPodcast().catch(() => null),
   ])
 
   return (
@@ -23,11 +24,12 @@ export default async function BibliotecaPage() {
       <section className="section biblioteca-page">
         <div className="wrap">
           <div className="section-head">
-            <h2>Biblioteca digital</h2>
+            <h2>Biblioteca Digital</h2>
           </div>
           <p className="biblio-intro">
             Libros, revistas, folletos y documentos sobre la historia del partido de Quilmes, digitalizados por la
-            asociación para que cualquiera pueda consultarlos. Todos se leen en línea o se descargan desde Google Drive.
+            asociación para que cualquiera pueda consultarlos, junto con el archivo de &quot;El Quilmero&quot; y nuestro
+            podcast.
           </p>
 
           <a className="coleccion" href="/biblioteca/el-quilmero">
@@ -42,14 +44,27 @@ export default async function BibliotecaPage() {
             <span className="coleccion-ir">Entrar al archivo →</span>
           </a>
 
-          <div className="biblio-sub">
+          <a className="coleccion" href="/biblioteca/podcast">
+            <div className="coleccion-texto">
+              <div className="coleccion-etiqueta">Colección</div>
+              <h3>Podcast</h3>
+              <p>
+                {podcast?.cantidad
+                  ? `${podcast.cantidad} episodio${podcast.cantidad === 1 ? '' : 's'} — el último: "${podcast.ultimo?.titulo}".`
+                  : 'Charlas sobre la historia de Quilmes. Muy pronto, el primer episodio.'}
+              </p>
+            </div>
+            <span className="coleccion-ir">Escuchar el podcast →</span>
+          </a>
+
+          <div className="biblio-sub" id="documentos">
             <h3>Documentos digitalizados</h3>
           </div>
           {documentos?.length ? (
             <BibliotecaBuscador documentos={documentos.map(paraEstante)} />
           ) : (
             <p className="archivo-note">
-              Todavía no hay documentos cargados. Se agregan desde /studio, en &quot;Biblioteca digital&quot;, con el link
+              Todavía no hay documentos cargados. Se agregan desde /studio, en &quot;Biblioteca Digital&quot;, con el link
               de Google Drive de cada uno.
             </p>
           )}

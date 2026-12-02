@@ -1,5 +1,7 @@
 import Image from 'next/image'
-import {getPublicaciones, getEfemeridesDelMes, getArchivoEntries, getDocumentosRecientes, getUltimoEpisodio, getGaleria} from '@/lib/queries'
+import {getPublicaciones, getEfemeridesDelMes, getArchivoEntries, getDocumentosRecientes, getUltimoEpisodio, getGaleria, getEpisodios} from '@/lib/queries'
+import {episodioComoPublicacion} from '@/lib/podcast'
+import {MAIL_ASOCIACION} from '@/lib/contacto'
 import GaleriaFotos from '@/components/GaleriaFotos'
 import {fotosParaHome} from '@/lib/galeria'
 import EpisodioDestacado from '@/components/EpisodioDestacado'
@@ -31,16 +33,24 @@ export default async function Home() {
 
   // Si Sanity todavía no tiene contenido cargado, cada función devuelve vacío/null
   // y la página cae en los textos de reserva de abajo (no rompe el sitio).
-  const [publicaciones, efemeridesMes, archivo, documentos, ultimoEpisodio, galeria] = await Promise.all([
+  const [publicaciones, efemeridesMes, archivo, documentos, ultimoEpisodio, galeria, episodios] = await Promise.all([
     getPublicaciones().catch(() => ({destacada: null, recientes: []})),
     getEfemeridesDelMes(mes).catch(() => []),
     getArchivoEntries(3).catch(() => []),
     getDocumentosRecientes(4).catch(() => []),
     getUltimoEpisodio().catch(() => null),
     getGaleria().catch(() => null),
+    getEpisodios().catch(() => []),
   ])
 
   const fotosHome = fotosParaHome(galeria, 6)
+  // Las publicaciones recientes y los episodios del podcast, mezclados por fecha.
+  const recientes = [
+    ...(publicaciones?.recientes || []).map((p: any) => ({...p, href: `/publicaciones/${p.slug}`})),
+    ...(episodios || []).slice(0, 3).map(episodioComoPublicacion),
+  ]
+    .sort((a: any, b: any) => +new Date(b.fecha) - +new Date(a.fecha))
+    .slice(0, 3)
   const celdasDelMes = armarCeldasDelMes(hoy.getFullYear(), hoy.getMonth())
   const diasConEfemeride = new Set((efemeridesMes || []).map((e: any) => e.dia))
 
@@ -122,16 +132,17 @@ export default async function Home() {
               </article>
             )}
             <div className="pub-lista">
-              {(publicaciones?.recientes?.length ? publicaciones.recientes : []).map((p: any, i: number) => (
-                <a className="pub-item" href={`/publicaciones/${p.slug}`} key={i}>
+              {recientes.map((p: any, i: number) => (
+                <a className="pub-item" href={p.href} key={i}>
                   <div className="fecha">{new Date(p.fecha).toLocaleDateString('es-AR', {day: '2-digit', month: 'short'})}</div>
                   <div>
+                    {p.esPodcast && <span className="pub-item-tag">{p.categoria}</span>}
                     <h4>{p.titulo}</h4>
                     <p>{p.resumen}</p>
                   </div>
                 </a>
               ))}
-              {!publicaciones?.recientes?.length && (
+              {!recientes.length && (
                 <p style={{color: '#5a7186', fontSize: 14}}>Las próximas publicaciones que cargues van a aparecer acá.</p>
               )}
             </div>
@@ -262,6 +273,17 @@ export default async function Home() {
                 </span>
                 <span>WhatsApp</span>
               </a>
+              {MAIL_ASOCIACION && (
+                <a className="red-icono" href={`mailto:${MAIL_ASOCIACION}`}>
+                  <span className="red-icono-mark mail">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" strokeWidth={2} aria-hidden="true">
+                      <rect x="3" y="5" width="18" height="14" rx="2" />
+                      <path d="m3.5 6.5 8.5 6.5 8.5-6.5" />
+                    </svg>
+                  </span>
+                  <span>Mail</span>
+                </a>
+              )}
             </div>
           </div>
         </div>
@@ -270,7 +292,7 @@ export default async function Home() {
       <div className="archivo-wrap section" id="biblioteca">
         <div className="wrap">
           <div className="section-head">
-            <h2>Biblioteca digital</h2>
+            <h2>Biblioteca Digital</h2>
             <a className="ver-todo" href="/biblioteca">Ir a la biblioteca</a>
           </div>
           <p className="biblio-intro">

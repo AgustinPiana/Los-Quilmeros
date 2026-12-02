@@ -5,7 +5,7 @@ import ArchivoBuscador from '@/components/ArchivoBuscador'
 import {getArchivoEntriesTodas} from '@/lib/queries'
 
 export const metadata: Metadata = {
-  title: 'Archivo "El Quilmero" — Biblioteca digital — Asociación Los Quilmeros',
+  title: 'Archivo "El Quilmero" — Biblioteca Digital — Asociación Los Quilmeros',
   description: 'Todas las notas importadas del blog "El Quilmero", buscables por título.',
 }
 
@@ -18,7 +18,7 @@ export default async function ArchivoPage() {
       <section className="section archivo-page">
         <div className="wrap">
           <a className="volver" href="/biblioteca">
-            ← Biblioteca digital
+            ← Biblioteca Digital
           </a>
           <div className="section-head">
             <h2>Archivo &quot;El Quilmero&quot;</h2>

@@ -27,7 +27,7 @@ export default async function EpisodioPage({params}: {params: {slug: string}}) {
       <Header />
       <article className="section publicacion-detalle episodio-detalle">
         <div className="wrap wrap-angosto">
-          <a className="volver" href="/podcast">
+          <a className="volver" href="/biblioteca/podcast">
             ← Todos los episodios
           </a>
           <div className="cat">Podcast{ep.numero ? ` · Episodio ${ep.numero}` : ''}</div>
@@ -61,7 +61,7 @@ export default async function EpisodioPage({params}: {params: {slug: string}}) {
           {(ep.anterior || ep.siguiente) && (
             <nav className="ep-navegacion" aria-label="Otros episodios">
               {ep.anterior ? (
-                <a href={`/podcast/${ep.anterior.slug}`}>
+                <a href={`/biblioteca/podcast/${ep.anterior.slug}`}>
                   <span>← Anterior</span>
                   {ep.anterior.titulo}
                 </a>
@@ -69,7 +69,7 @@ export default async function EpisodioPage({params}: {params: {slug: string}}) {
                 <span />
               )}
               {ep.siguiente && (
-                <a className="siguiente" href={`/podcast/${ep.siguiente.slug}`}>
+                <a className="siguiente" href={`/biblioteca/podcast/${ep.siguiente.slug}`}>
                   <span>Siguiente →</span>
                   {ep.siguiente.titulo}
                 </a>

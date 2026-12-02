@@ -38,7 +38,7 @@
   }
   .header-inner{
     display:flex;align-items:center;justify-content:space-between;gap:24px;
-    padding:14px 28px;max-width:1240px;margin:0 auto;
+    padding:14px 28px;max-width:1120px;margin:0 auto;
   }
   .brand{display:flex;align-items:center;gap:12px;}
   .brand img{height:44px;width:auto;}
@@ -187,6 +187,13 @@
   }
   .pub-item h4{font-family: var(--font-serif), serif;font-weight:700;font-size:16.5px;line-height:1.35;}
   .pub-item p{margin-top:6px;font-size:13.5px;color:#4b5f70;}
+  .pub-item-tag{display:inline-block;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--rojo-cadena);margin-bottom:4px;}
+  .publicacion-card .img-podcast{position:relative;}
+  .publicacion-card .img-podcast::after{
+    content:"";position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;
+    background:var(--rojo-cadena) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6.5v11l9-5.5z' fill='white'/%3E%3C/svg%3E") center/24px no-repeat;
+    box-shadow:0 6px 18px rgba(0,0,0,.3);
+  }
 
   /* ---------- listado de publicaciones ---------- */
   .publicaciones-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
@@ -323,6 +330,7 @@
   }
   .red-icono-mark.ig{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);}
   .red-icono-mark.wa{background:#25D366;}
+  .red-icono-mark.mail{background:var(--rojo-cadena);}
 
   /* ---------- archivo (blogspot) ---------- */
   .archivo-wrap{background:var(--marfil-sombra);}
@@ -537,6 +545,15 @@
   .ep-navegacion a span{display:block;font-family:var(--font-sans),sans-serif;font-size:12px;font-weight:600;color:var(--azul-quilmes);margin-bottom:6px;}
   .ep-navegacion .siguiente{text-align:right;grid-column:2;}
 
+  .coleccion + .coleccion{border-top:0;}
+  #documentos{scroll-margin-top:96px;}
+  .biblio-localidad{display:flex;align-items:baseline;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;margin-bottom:22px;}
+  .biblio-localidad h3{font-size:24px;color:var(--azul-quilmes);}
+  .biblio-localidad button{background:none;border:0;padding:0;cursor:pointer;font-family:var(--font-sans),sans-serif;font-size:13px;font-weight:600;color:var(--azul-profundo);text-decoration:underline;}
+  .boton-chico{padding:9px 18px;font-size:13px;}
+  .ficha-titulo{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;margin-top:8px;}
+  .ficha-titulo h2{margin-top:0 !important;}
+
   /* ---------- galería ---------- */
   .galeria-page{background:#fff;}
   .album-descripcion p{margin:0 0 10px;}
@@ -672,7 +689,7 @@
   }
 
   /* menú hamburguesa: con 6 secciones el menú no entra en pantallas medianas */
-  @media (max-width:1220px){
+  @media (max-width:1100px){
     nav{display:none;}
     .menu-btn{display:block;}
     header{position:sticky;}

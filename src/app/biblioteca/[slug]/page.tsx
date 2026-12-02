@@ -11,7 +11,7 @@ import {nombreLocalidad} from '@/lib/localidades'
 export async function generateMetadata({params}: {params: {slug: string}}): Promise<Metadata> {
   const doc = await getDocumentoPorSlug(params.slug).catch(() => null)
   return {
-    title: doc ? `${doc.titulo} — Biblioteca digital` : 'Biblioteca digital — Asociación Los Quilmeros',
+    title: doc ? `${doc.titulo} — Biblioteca Digital` : 'Biblioteca Digital — Asociación Los Quilmeros',
     description: doc?.descripcion?.slice(0, 160),
   }
 }
