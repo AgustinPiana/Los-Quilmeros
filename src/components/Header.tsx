@@ -28,6 +28,7 @@ export default function Header() {
           <a href="/#efemerides" onClick={cerrar}>Efemérides</a>
           <a href="/localidades" onClick={cerrar}>Localidades</a>
           <a href="/biblioteca" onClick={cerrar}>Biblioteca</a>
+          <a href="/galeria" onClick={cerrar}>Galería</a>
           <a href="/podcast" onClick={cerrar}>Podcast</a>
           <a href="/institucion" onClick={cerrar}>Institución</a>
         </nav>

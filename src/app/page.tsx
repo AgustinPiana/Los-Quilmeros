@@ -1,5 +1,7 @@
 import Image from 'next/image'
-import {getPublicaciones, getEfemeridesDelMes, getArchivoEntries, getDocumentosRecientes, getUltimoEpisodio} from '@/lib/queries'
+import {getPublicaciones, getEfemeridesDelMes, getArchivoEntries, getDocumentosRecientes, getUltimoEpisodio, getGaleria} from '@/lib/queries'
+import GaleriaFotos from '@/components/GaleriaFotos'
+import {fotosParaHome} from '@/lib/galeria'
 import EpisodioDestacado from '@/components/EpisodioDestacado'
 import {nombreTipo, urlTapa} from '@/lib/biblioteca'
 import TapaDocumento from '@/components/TapaDocumento'
@@ -29,14 +31,16 @@ export default async function Home() {
 
   // Si Sanity todavía no tiene contenido cargado, cada función devuelve vacío/null
   // y la página cae en los textos de reserva de abajo (no rompe el sitio).
-  const [publicaciones, efemeridesMes, archivo, documentos, ultimoEpisodio] = await Promise.all([
+  const [publicaciones, efemeridesMes, archivo, documentos, ultimoEpisodio, galeria] = await Promise.all([
     getPublicaciones().catch(() => ({destacada: null, recientes: []})),
     getEfemeridesDelMes(mes).catch(() => []),
     getArchivoEntries(3).catch(() => []),
     getDocumentosRecientes(4).catch(() => []),
     getUltimoEpisodio().catch(() => null),
+    getGaleria().catch(() => null),
   ])
 
+  const fotosHome = fotosParaHome(galeria, 6)
   const celdasDelMes = armarCeldasDelMes(hoy.getFullYear(), hoy.getMonth())
   const diasConEfemeride = new Set((efemeridesMes || []).map((e: any) => e.dia))
 
@@ -177,6 +181,20 @@ export default async function Home() {
           </div>
         </div>
       </div>
+
+      {!!fotosHome.length && (
+        <section className="section galeria-home" id="galeria">
+          <div className="wrap">
+            <div className="section-head">
+              <h2>Galería</h2>
+              <a className="ver-todo" href="/galeria">Ver la galería completa</a>
+            </div>
+          </div>
+          <div className="galeria-tira-wrap">
+            <GaleriaFotos fotos={fotosHome} variante="tira" />
+          </div>
+        </section>
+      )}
 
       {ultimoEpisodio && (
         <section className="section podcast-home" id="podcast">

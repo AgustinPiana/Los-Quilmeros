@@ -21,6 +21,7 @@ const TEXTOS = [
   '.red-icono',
   '.archivo-card',
   '.libro',
+  '.album',
   '.ep-destacado-texto',
   '.ep-item',
   '.coleccion',

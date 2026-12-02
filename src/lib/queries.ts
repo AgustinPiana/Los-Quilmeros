@@ -217,3 +217,26 @@ export async function getEpisodioPorSlug(slug: string) {
     SIN_CACHE
   )
 }
+
+// ---------- Galería ----------
+
+const CAMPOS_FOTO = `epigrafe, anio, aproximado, fuente, descripcion, destacada, "localidad": localidad->clave`
+
+// Fotos sueltas + álbumes con sus fotos. lib/galeria.ts las junta en una sola lista.
+export async function getGaleria() {
+  return client.fetch(
+    `{
+      "sueltas": *[_type == "foto" && defined(imagen.asset)] | order(_createdAt desc){
+        _id, _createdAt, imagen, "meta": imagen.asset->metadata{lqip, dimensions}, ${CAMPOS_FOTO}
+      },
+      "albumes": *[_type == "album" && defined(slug.current)] | order(coalesce(fecha, _createdAt) desc){
+        _id, titulo, "slug": slug.current, descripcion,
+        "fotos": fotos[defined(asset)]{
+          _key, asset, hotspot, crop, "meta": asset->metadata{lqip, dimensions}, ${CAMPOS_FOTO}
+        }
+      }
+    }`,
+    {},
+    SIN_CACHE
+  )
+}

@@ -14,6 +14,8 @@ export type FichaLocalidad = {
   efemerides?: {titulo: string; slug: string; dia: number; mes: number; anioHistorico?: number}[]
   documentos?: {titulo: string; slug: string; autor?: string; anio?: string}[]
   episodios?: {titulo: string; slug: string; numero?: number}[]
+  fotos?: {src: string; epigrafe?: string}[]
+  totalFotos?: number
 }
 
 const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic']
@@ -137,7 +139,7 @@ export default function MapaLocalidades({fichas}: {fichas: FichaLocalidad[]}) {
             <h2>Nueve localidades, una historia</h2>
             <p>
               Tocá una localidad en el mapa para conocer su historia: cuándo se fundó, de dónde viene su nombre y
-              las publicaciones, efemérides, documentos de la biblioteca y episodios del podcast que hablan de ella.
+              las fotos, publicaciones, efemérides, documentos y episodios del podcast que hablan de ella.
             </p>
           </div>
         ) : (
@@ -175,6 +177,21 @@ export default function MapaLocalidades({fichas}: {fichas: FichaLocalidad[]}) {
               <p className="ficha-pendiente">
                 Todavía estamos preparando la historia de {localidad.nombre}. Muy pronto va a estar acá.
               </p>
+            )}
+
+            {!!ficha?.fotos?.length && (
+              <div className="ficha-relacionados">
+                <h3>Fotos</h3>
+                <a className="ficha-fotos" href={`/galeria?localidad=${localidad.clave}`}>
+                  {ficha.fotos.map((f, i) => (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img key={i} src={f.src} alt={f.epigrafe || ''} loading="lazy" />
+                  ))}
+                </a>
+                <a className="ficha-ver-mas" href={`/galeria?localidad=${localidad.clave}`}>
+                  Ver {ficha.totalFotos} foto{ficha.totalFotos === 1 ? '' : 's'} de {localidad.nombre} en la galería →
+                </a>
+              </div>
             )}
 
             {!!ficha?.publicaciones?.length && (
