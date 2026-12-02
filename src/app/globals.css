@@ -12,7 +12,7 @@
   html{scroll-behavior:smooth;}
   /* clip (y no hidden): corta el desborde horizontal sin romper position:sticky (header y bandera) */
   html, body{overflow-x:clip;max-width:100%;}
-  #inicio, #publicaciones, #efemerides, #redes, #archivo, #footer{scroll-margin-top:90px;}
+  #inicio, #publicaciones, #efemerides, #redes, #biblioteca, #footer{scroll-margin-top:90px;}
   body{
     margin:0;
     background:var(--marfil);
@@ -364,6 +364,151 @@
   .archivo-buscador input:focus{outline:2px solid var(--azul-quilmes);outline-offset:1px;}
   .archivo-buscador-resultado{margin:14px 0 24px;font-size:13px;color:#8a7c5c;}
 
+  /* ---------- botones genéricos ---------- */
+  .boton,.boton-secundario{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    font-weight:600;font-size:14px;padding:13px 24px;border-radius:var(--radio-boton);
+    transition:background .2s,color .2s,border-color .2s;
+  }
+  .boton{background:var(--azul-quilmes);color:#fff;}
+  .boton:hover{background:var(--azul-profundo);}
+  .boton-secundario{border:1px solid var(--azul-profundo);color:var(--azul-profundo);}
+  .boton-secundario:hover{background:var(--azul-profundo);color:#fff;}
+
+  /* ---------- biblioteca digital ---------- */
+  .biblioteca-page{background:var(--marfil-sombra);}
+  .biblio-intro{max-width:64ch;font-size:15px;color:#5a5142;margin-top:-12px;margin-bottom:36px;}
+  .coleccion{
+    display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;
+    padding:28px 0;border-top:2px solid var(--azul-profundo);border-bottom:1px solid var(--linea);
+  }
+  .coleccion-etiqueta,.libro-tipo,.ficha-etiqueta{
+    font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--rojo-cadena);
+  }
+  .coleccion h3{font-size:26px;margin-top:6px;}
+  .coleccion p{margin:6px 0 0;font-size:14.5px;color:#5a5142;}
+  .coleccion-ir{font-weight:600;font-size:14px;color:var(--azul-quilmes);transition:transform .2s;}
+  .coleccion:hover .coleccion-ir{transform:translateX(4px);}
+  .biblio-sub{
+    display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;
+    margin:52px 0 22px;
+  }
+  .biblio-sub h3{font-size:21px;}
+  .biblio-sub .ver-todo{font-size:13px;font-weight:600;color:var(--azul-quilmes);}
+  .estante-home + .biblio-sub{margin-top:44px;}
+  .archivo-wrap .biblio-intro{margin-bottom:32px;}
+
+  .biblio-filtros{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;margin-bottom:32px;}
+  .biblio-filtros .archivo-buscador{flex:1 1 320px;}
+  .biblio-filtros .archivo-buscador input{max-width:none;border-radius:var(--radio-boton);}
+  .biblio-tipos{display:flex;flex-wrap:wrap;gap:8px;}
+  .biblio-tipos button,.mapa-lista button{
+    font-family:var(--font-sans),sans-serif;font-size:13px;font-weight:600;cursor:pointer;
+    padding:8px 16px;border-radius:var(--radio-boton);
+    background:transparent;border:1px solid var(--linea);color:var(--azul-profundo);
+    transition:background .2s,color .2s,border-color .2s;
+  }
+  .biblio-tipos button:hover,.mapa-lista button:hover{border-color:var(--azul-profundo);}
+  .biblio-tipos button.activo,.mapa-lista button.activo{background:var(--azul-profundo);border-color:var(--azul-profundo);color:#fff;}
+
+  /* estante: tapas sueltas, sin cajas */
+  .estante{display:grid;grid-template-columns:repeat(4,1fr);gap:40px 32px;}
+  .libro{display:block;}
+  .libro-tapa{
+    aspect-ratio:3/4;overflow:hidden;background:var(--azul-profundo);
+    box-shadow:0 1px 2px rgba(18,52,74,.18),0 10px 24px -12px rgba(18,52,74,.45);
+    transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s;
+  }
+  .libro:hover .libro-tapa{transform:translateY(-6px);box-shadow:0 1px 2px rgba(18,52,74,.18),0 22px 34px -16px rgba(18,52,74,.5);}
+  .tapa-img{width:100%;height:100%;object-fit:cover;}
+  .tapa-tipografica{
+    height:100%;display:flex;flex-direction:column;justify-content:space-between;
+    padding:22px 18px;color:var(--marfil);
+    background:linear-gradient(90deg,rgba(0,0,0,.18) 0,rgba(0,0,0,0) 9px),var(--azul-profundo);
+  }
+  .tapa-tipo{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--dorado-sol);font-weight:700;}
+  .tapa-titulo{font-family:var(--font-serif),serif;font-size:19px;line-height:1.25;font-weight:700;}
+  .tapa-autor{font-size:12px;color:rgba(245,241,232,.75);border-top:1px solid rgba(245,241,232,.3);padding-top:10px;}
+  .libro-tipo{margin-top:16px;font-size:10.5px;}
+  .libro h4{font-family:var(--font-serif),serif;font-size:16.5px;line-height:1.35;margin-top:6px;}
+  .libro p{margin-top:4px;font-size:13px;color:#5a5142;}
+
+  /* detalle de documento */
+  .documento-detalle{background:#fff;}
+  .documento-cabecera{display:grid;grid-template-columns:minmax(200px,300px) 1fr;gap:56px;align-items:start;}
+  .documento-tapa{aspect-ratio:3/4;overflow:hidden;box-shadow:0 1px 2px rgba(18,52,74,.18),0 18px 34px -16px rgba(18,52,74,.5);}
+  .documento-tapa .tapa-titulo{font-size:24px;}
+  .documento-datos .cat{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--rojo-cadena);font-weight:700;}
+  .documento-datos h1{font-size:34px;line-height:1.25;margin-top:10px;}
+  .documento-datos .fecha{margin-top:10px;font-size:14px;color:#5a7186;}
+  .documento-datos .cuerpo{margin-top:22px;font-size:15.5px;}
+  .documento-acciones{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;}
+  .documento-lector{margin-top:56px;border-top:1px solid var(--linea);padding-top:40px;}
+  .documento-lector iframe{width:100%;height:82vh;min-height:520px;border:0;background:var(--marfil);}
+
+  /* ---------- mapa de localidades ---------- */
+  .localidades-page{background:#fff;}
+  .mapa-layout{display:grid;grid-template-columns:1.15fr 1fr;gap:56px;align-items:start;}
+  .mapa-col{position:sticky;top:96px;}
+  .mapa-svg{width:100%;height:auto;display:block;max-height:calc(100vh - 220px);}
+  .mapa-partido{fill:none;stroke:var(--azul-profundo);stroke-width:5;stroke-linejoin:round;}
+  .mapa-localidad{
+    fill:var(--marfil-sombra);stroke:#fff;stroke-width:3;stroke-linejoin:round;cursor:pointer;
+    transition:fill .25s;outline:none;
+  }
+  .mapa-localidad.encima,.mapa-localidad:focus-visible{fill:#cfe0ee;}
+  .mapa-localidad.elegida{fill:var(--azul-quilmes);}
+  .mapa-etiqueta{
+    font-family:var(--font-sans),sans-serif;font-size:21px;font-weight:700;letter-spacing:.04em;
+    text-transform:uppercase;fill:var(--azul-profundo);text-anchor:middle;pointer-events:none;
+    transition:fill .25s;
+  }
+  .mapa-etiqueta.elegida{fill:#fff;}
+  .mapa-rio{
+    font-family:var(--font-serif),serif;font-style:italic;font-size:26px;fill:var(--azul-quilmes);
+    opacity:.6;text-anchor:middle;letter-spacing:.06em;
+  }
+  .mapa-lista{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;}
+  .mapa-fuente{margin-top:14px;font-size:11.5px;color:#8a97a3;}
+  .mapa-fuente a{text-decoration:underline;}
+
+  .ficha-col{scroll-margin-top:90px;}
+  .ficha-vacia h2,.ficha h2{font-size:34px;margin-top:8px;line-height:1.2;}
+  .ficha-vacia p{margin-top:16px;font-size:15.5px;color:#4b5f70;max-width:46ch;}
+  .ficha{animation:subir .5s cubic-bezier(.2,.7,.2,1) both;}
+  .ficha-fundacion{margin-top:10px;font-size:14px;color:#5a7186;}
+  .ficha-fundacion strong{color:var(--azul-profundo);}
+  .ficha-foto{margin:26px 0 0;}
+  .ficha-foto img{width:100%;height:auto;}
+  .ficha-foto figcaption{margin-top:8px;font-size:12.5px;color:#7c8a96;font-style:italic;}
+  .ficha-origen{margin-top:28px;padding-left:18px;border-left:3px solid var(--dorado-sol);}
+  .ficha h3{font-family:var(--font-sans),sans-serif;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--azul-quilmes);font-weight:700;}
+  .ficha-origen p{margin:6px 0 0;font-size:15px;color:#31445a;}
+  .ficha-resena{margin-top:24px;font-size:15.5px;line-height:1.75;color:#31445a;}
+  .ficha-resena p{margin:0 0 16px;}
+  .ficha-pendiente{margin-top:24px;font-size:15px;color:#7c8a96;}
+  .ficha-relacionados{margin-top:32px;}
+  .ficha-relacionados ul{list-style:none;margin:10px 0 0;padding:0;}
+  .ficha-relacionados li{border-bottom:1px solid var(--linea);}
+  .ficha-relacionados li a{display:flex;gap:14px;align-items:baseline;padding:11px 0;font-family:var(--font-serif),serif;font-size:15px;transition:color .2s;}
+  .ficha-relacionados li a:hover{color:var(--azul-quilmes);}
+  .ficha-dato{font-family:var(--font-sans),sans-serif;font-size:12px;color:var(--rojo-cadena);font-weight:600;white-space:nowrap;min-width:84px;}
+  .ficha-dato-fin{margin-left:auto;font-family:var(--font-sans),sans-serif;font-size:12px;color:#7c8a96;white-space:nowrap;}
+
+  /* ---------- instituciones amigas ---------- */
+  .amigas{background:#fff;border-top:1px solid var(--linea);padding:44px 0;}
+  .amigas-inner{display:flex;align-items:center;justify-content:space-between;gap:24px 48px;flex-wrap:wrap;}
+  .amigas-titulo{font-family:var(--font-sans),sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#7c8a96;font-weight:700;}
+  .amigas-logos{display:flex;align-items:center;gap:28px 56px;flex-wrap:wrap;}
+  .amigas-logos img{height:72px;width:auto;filter:grayscale(1);opacity:.8;transition:filter .3s,opacity .3s;}
+  .amigas-logos a:hover img{filter:none;opacity:1;}
+  .amigas-nombre{font-family:var(--font-serif),serif;font-size:15px;max-width:24ch;display:block;}
+  .amigas-compacta{background:none;border-top:0;padding:26px 0;border-bottom:1px solid rgba(245,241,232,.15);}
+  .amigas-compacta .amigas-logos img{height:52px;filter:none;opacity:.85;}
+  .amigas-compacta .amigas-logos img.invertir-en-oscuro{filter:invert(1);}
+  .amigas-compacta .amigas-logos a:hover img{opacity:1;}
+  .amigas-compacta .amigas-nombre{color:rgba(245,241,232,.8);}
+
   /* ---------- footer ---------- */
   footer{background:var(--azul-profundo);color:var(--marfil);padding:56px 0 28px;}
   .footer-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:40px;padding-bottom:36px;border-bottom:1px solid rgba(245,241,232,.15);}
@@ -432,8 +577,21 @@
     .pub-grid,.efem-grid,.redes-body{grid-template-columns:1fr;}
     .hero-eyebrow .rule{display:none;}
     .hero-eyebrow .label{white-space:normal;}
-    .fb-cta-texto{min-width:0;}
+    .fb-cta-card{padding:22px 20px;gap:16px;}
+    .fb-cta-texto{min-width:0;flex:1 1 calc(100% - 72px);}
+    .fb-cta-btn{flex:1 1 100%;text-align:center;}
     .archivo-grid{grid-template-columns:1fr;}
+    .estante{grid-template-columns:1fr 1fr;gap:32px 20px;}
+    .tapa-titulo{font-size:16px;}
+    .documento-cabecera{grid-template-columns:1fr;gap:32px;}
+    .documento-tapa{max-width:240px;}
+    .documento-datos h1{font-size:26px;}
+    .documento-lector iframe{height:70vh;min-height:420px;}
+    .mapa-layout{grid-template-columns:1fr;gap:36px;}
+    .mapa-col{position:static;}
+    .mapa-svg{max-height:none;}
+    .ficha-vacia h2,.ficha h2{font-size:26px;}
+    .amigas-logos img{height:56px;}
     .publicaciones-grid{grid-template-columns:1fr;}
     .publicacion-detalle h1{font-size:26px;}
     .inst-bandera{grid-template-columns:1fr;}

@@ -68,6 +68,13 @@ export default defineType({
       options: {hotspot: true},
     }),
     defineField({
+      name: 'localidad',
+      title: 'Localidad relacionada (opcional)',
+      type: 'reference',
+      to: [{type: 'localidad'}],
+      description: 'Si trata sobre una localidad, aparece en su ficha del mapa.',
+    }),
+    defineField({
       name: 'destacada',
       title: '¿Destacar en la home?',
       type: 'boolean',

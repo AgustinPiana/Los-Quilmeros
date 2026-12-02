@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import InstitucionesAmigas from './InstitucionesAmigas'
 
 export default function Footer() {
   return (
@@ -24,7 +25,9 @@ export default function Footer() {
               <li><a href="/institucion">Institución</a></li>
               <li><a href="/#publicaciones">Publicaciones</a></li>
               <li><a href="/#efemerides">Efemérides</a></li>
-              <li><a href="/#archivo">Archivo El Quilmero</a></li>
+              <li><a href="/localidades">Mapa de las localidades</a></li>
+              <li><a href="/biblioteca">Biblioteca digital</a></li>
+              <li><a href="/biblioteca/el-quilmero">Archivo El Quilmero</a></li>
             </ul>
           </div>
           <div>
@@ -55,6 +58,7 @@ export default function Footer() {
             </ul>
           </div>
         </div>
+        <InstitucionesAmigas compacta />
         <div className="footer-bottom">
           <span>Asociación de Historiadores &quot;Los Quilmeros&quot;</span>
           <span>

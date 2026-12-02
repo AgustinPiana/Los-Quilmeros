@@ -1,0 +1,82 @@
+'use client'
+
+import {useMemo, useState} from 'react'
+import TapaDocumento from './TapaDocumento'
+
+export type DocumentoLista = {
+  titulo: string
+  slug: string
+  autor?: string
+  anio?: string
+  tipo?: string
+  tipoNombre?: string
+  tapa?: string | null
+}
+
+const sinTildes = (s = '') => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
+
+export default function BibliotecaBuscador({documentos}: {documentos: DocumentoLista[]}) {
+  const [busqueda, setBusqueda] = useState('')
+  const [tipo, setTipo] = useState('')
+
+  // Solo se ofrecen como filtro los tipos que efectivamente tienen documentos.
+  const tipos = useMemo(() => {
+    const vistos = new Map<string, string>()
+    documentos.forEach((d) => d.tipo && vistos.set(d.tipo, d.tipoNombre || d.tipo))
+    return Array.from(vistos, ([valor, nombre]) => ({valor, nombre}))
+  }, [documentos])
+
+  const filtrados = useMemo(() => {
+    const q = sinTildes(busqueda.trim())
+    return documentos.filter(
+      (d) =>
+        (!tipo || d.tipo === tipo) &&
+        (!q || sinTildes(d.titulo).includes(q) || sinTildes(d.autor).includes(q)),
+    )
+  }, [busqueda, tipo, documentos])
+
+  return (
+    <div>
+      <div className="biblio-filtros">
+        <div className="archivo-buscador">
+          <input
+            type="text"
+            placeholder="Buscar por título o autor…"
+            value={busqueda}
+            onChange={(e) => setBusqueda(e.target.value)}
+            aria-label="Buscar en la biblioteca por título o autor"
+          />
+        </div>
+        {tipos.length > 1 && (
+          <div className="biblio-tipos" role="group" aria-label="Filtrar por tipo">
+            <button className={!tipo ? 'activo' : ''} onClick={() => setTipo('')}>
+              Todos
+            </button>
+            {tipos.map((t) => (
+              <button key={t.valor} className={tipo === t.valor ? 'activo' : ''} onClick={() => setTipo(t.valor)}>
+                {t.nombre}
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+
+      <div className="estante">
+        {filtrados.map((d) => (
+          <a className="libro" href={`/biblioteca/${d.slug}`} key={d.slug}>
+            <div className="libro-tapa">
+              <TapaDocumento src={d.tapa} titulo={d.titulo} tipo={d.tipoNombre} autor={d.autor} />
+            </div>
+            <div className="libro-tipo">{d.tipoNombre}</div>
+            <h4>{d.titulo}</h4>
+            {(d.autor || d.anio) && <p>{[d.autor, d.anio].filter(Boolean).join(' · ')}</p>}
+          </a>
+        ))}
+      </div>
+
+      {!filtrados.length && (
+        <p className="archivo-note">No encontramos ningún documento con esa búsqueda. Probá con otra palabra.</p>
+      )}
+    </div>
+  )
+}

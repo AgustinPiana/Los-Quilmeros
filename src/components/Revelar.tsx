@@ -20,6 +20,11 @@ const TEXTOS = [
   '.fb-cta-card',
   '.red-icono',
   '.archivo-card',
+  '.libro',
+  '.coleccion',
+  '.biblio-sub',
+  '.amigas-inner',
+  '.mapa-col',
   '.publicacion-detalle .cuerpo > *',
   '.footer-grid > *',
 ].join(',')

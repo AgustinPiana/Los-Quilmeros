@@ -1,5 +1,8 @@
 import Image from 'next/image'
-import {getPublicaciones, getEfemeridesDelMes, getArchivoEntries} from '@/lib/queries'
+import {getPublicaciones, getEfemeridesDelMes, getArchivoEntries, getDocumentosRecientes} from '@/lib/queries'
+import {nombreTipo, urlTapa} from '@/lib/biblioteca'
+import TapaDocumento from '@/components/TapaDocumento'
+import InstitucionesAmigas from '@/components/InstitucionesAmigas'
 import {urlFor} from '@/lib/sanity'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
@@ -25,10 +28,11 @@ export default async function Home() {
 
   // Si Sanity todavía no tiene contenido cargado, cada función devuelve vacío/null
   // y la página cae en los textos de reserva de abajo (no rompe el sitio).
-  const [publicaciones, efemeridesMes, archivo] = await Promise.all([
+  const [publicaciones, efemeridesMes, archivo, documentos] = await Promise.all([
     getPublicaciones().catch(() => ({destacada: null, recientes: []})),
     getEfemeridesDelMes(mes).catch(() => []),
-    getArchivoEntries(6).catch(() => []),
+    getArchivoEntries(3).catch(() => []),
+    getDocumentosRecientes(4).catch(() => []),
   ])
 
   const celdasDelMes = armarCeldasDelMes(hoy.getFullYear(), hoy.getMonth())
@@ -235,11 +239,34 @@ export default async function Home() {
         </div>
       </div>
 
-      <div className="archivo-wrap section" id="archivo">
+      <div className="archivo-wrap section" id="biblioteca">
         <div className="wrap">
           <div className="section-head">
-            <h2>Archivo &quot;El Quilmero&quot;</h2>
-            <a className="ver-todo" href="/archivo">Ver todas las publicaciones del archivo</a>
+            <h2>Biblioteca digital</h2>
+            <a className="ver-todo" href="/biblioteca">Ir a la biblioteca</a>
+          </div>
+          <p className="biblio-intro">
+            Libros, revistas y documentos sobre la historia de Quilmes, digitalizados y de libre acceso.
+          </p>
+
+          {!!documentos?.length && (
+            <div className="estante estante-home">
+              {documentos.map((d: any) => (
+                <a className="libro" href={`/biblioteca/${d.slug}`} key={d.slug}>
+                  <div className="libro-tapa">
+                    <TapaDocumento src={urlTapa(d)} titulo={d.titulo} tipo={nombreTipo(d.tipo)} autor={d.autor} />
+                  </div>
+                  <div className="libro-tipo">{nombreTipo(d.tipo)}</div>
+                  <h4>{d.titulo}</h4>
+                  {(d.autor || d.anio) && <p>{[d.autor, d.anio].filter(Boolean).join(' · ')}</p>}
+                </a>
+              ))}
+            </div>
+          )}
+
+          <div className="biblio-sub">
+            <h3>Archivo &quot;El Quilmero&quot;</h3>
+            <a className="ver-todo" href="/biblioteca/el-quilmero">Ver todo el archivo</a>
           </div>
           <div className="archivo-grid">
             {(archivo?.length ? archivo : []).map((a: any, i: number) => (
@@ -254,14 +281,10 @@ export default async function Home() {
               </div>
             ))}
           </div>
-          {!archivo?.length && (
-            <p className="archivo-note">
-              Todavía no corriste el script de importación (<code>npm run import-blogspot</code>). Cuando lo corras,
-              las notas del blogspot van a aparecer acá automáticamente.
-            </p>
-          )}
         </div>
       </div>
+
+      <InstitucionesAmigas />
 
       <Footer />
     </>

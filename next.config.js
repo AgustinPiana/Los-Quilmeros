@@ -1,5 +1,9 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // El archivo de El Quilmero pasó a ser una colección de la Biblioteca digital.
+  async redirects() {
+    return [{source: '/archivo', destination: '/biblioteca/el-quilmero', permanent: true}]
+  },
   images: {
     remotePatterns: [
       { protocol: 'https', hostname: 'cdn.sanity.io' },

@@ -119,3 +119,63 @@ export async function getAutoridades() {
     SIN_CACHE
   )
 }
+
+// ---------- Biblioteca digital ----------
+
+const CAMPOS_DOCUMENTO = `titulo, "slug": slug.current, autor, anio, tipo, linkDrive, tapa, fechaCarga`
+
+// Los últimos documentos cargados, para la home.
+export async function getDocumentosRecientes(cantidad = 4) {
+  return client.fetch(
+    `*[_type == "documentoBiblioteca" && defined(slug.current)] | order(coalesce(fechaCarga, _createdAt) desc)[0...$cantidad]{${CAMPOS_DOCUMENTO}}`,
+    {cantidad},
+    SIN_CACHE
+  )
+}
+
+// Todos los documentos, para la página de la biblioteca (con buscador).
+export async function getDocumentosTodos() {
+  return client.fetch(
+    `*[_type == "documentoBiblioteca" && defined(slug.current)] | order(coalesce(fechaCarga, _createdAt) desc){${CAMPOS_DOCUMENTO}}`,
+    {},
+    SIN_CACHE
+  )
+}
+
+// Un documento puntual, para su página de detalle.
+export async function getDocumentoPorSlug(slug: string) {
+  return client.fetch(
+    `*[_type == "documentoBiblioteca" && slug.current == $slug][0]{
+      ${CAMPOS_DOCUMENTO}, descripcion, "localidad": localidad->clave
+    }`,
+    {slug},
+    SIN_CACHE
+  )
+}
+
+// Cantidad de notas de El Quilmero, para presentarlo como colección de la biblioteca.
+export async function getCantidadArchivo() {
+  return client.fetch(`count(*[_type == "archivoEntry"])`, {}, SIN_CACHE)
+}
+
+// ---------- Mapa de localidades ----------
+
+// Las fichas de las localidades con lo relacionado a cada una (publicaciones, efemérides, documentos).
+export async function getLocalidades() {
+  return client.fetch(
+    `*[_type == "localidad" && defined(clave)]{
+      clave, fundacion, origenNombre, resena, foto, epigrafe,
+      "publicaciones": *[_type == "publicacion" && references(^._id)] | order(fecha desc)[0...6]{
+        titulo, "slug": slug.current
+      },
+      "efemerides": *[_type == "efemeride" && references(^._id)] | order(mes asc, dia asc)[0...6]{
+        titulo, "slug": slug.current, dia, mes, anioHistorico
+      },
+      "documentos": *[_type == "documentoBiblioteca" && references(^._id)] | order(titulo asc)[0...6]{
+        titulo, "slug": slug.current, autor, anio
+      }
+    }`,
+    {},
+    SIN_CACHE
+  )
+}
