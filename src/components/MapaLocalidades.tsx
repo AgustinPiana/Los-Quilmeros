@@ -13,6 +13,7 @@ export type FichaLocalidad = {
   publicaciones?: {titulo: string; slug: string}[]
   efemerides?: {titulo: string; slug: string; dia: number; mes: number; anioHistorico?: number}[]
   documentos?: {titulo: string; slug: string; autor?: string; anio?: string}[]
+  episodios?: {titulo: string; slug: string; numero?: number}[]
 }
 
 const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic']
@@ -136,7 +137,7 @@ export default function MapaLocalidades({fichas}: {fichas: FichaLocalidad[]}) {
             <h2>Nueve localidades, una historia</h2>
             <p>
               Tocá una localidad en el mapa para conocer su historia: cuándo se fundó, de dónde viene su nombre y
-              las publicaciones, efemérides y documentos de la biblioteca que hablan de ella.
+              las publicaciones, efemérides, documentos de la biblioteca y episodios del podcast que hablan de ella.
             </p>
           </div>
         ) : (
@@ -217,6 +218,21 @@ export default function MapaLocalidades({fichas}: {fichas: FichaLocalidad[]}) {
                         {(d.autor || d.anio) && (
                           <span className="ficha-dato-fin">{[d.autor, d.anio].filter(Boolean).join(' · ')}</span>
                         )}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            {!!ficha?.episodios?.length && (
+              <div className="ficha-relacionados">
+                <h3>En el podcast</h3>
+                <ul>
+                  {ficha.episodios.map((e) => (
+                    <li key={e.slug}>
+                      <a href={`/podcast/${e.slug}`}>
+                        {e.numero ? <span className="ficha-dato">Episodio {e.numero}</span> : null}
+                        {e.titulo}
                       </a>
                     </li>
                   ))}

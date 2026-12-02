@@ -28,8 +28,8 @@ export default function Header() {
           <a href="/#efemerides" onClick={cerrar}>Efemérides</a>
           <a href="/localidades" onClick={cerrar}>Localidades</a>
           <a href="/biblioteca" onClick={cerrar}>Biblioteca</a>
+          <a href="/podcast" onClick={cerrar}>Podcast</a>
           <a href="/institucion" onClick={cerrar}>Institución</a>
-          <a href="/#redes" onClick={cerrar}>Redes</a>
         </nav>
         <div className="header-actions">
           <a className="login-btn" href="/studio">Iniciar sesión</a>

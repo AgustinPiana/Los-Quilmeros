@@ -1,5 +1,6 @@
 import Image from 'next/image'
-import {getPublicaciones, getEfemeridesDelMes, getArchivoEntries, getDocumentosRecientes} from '@/lib/queries'
+import {getPublicaciones, getEfemeridesDelMes, getArchivoEntries, getDocumentosRecientes, getUltimoEpisodio} from '@/lib/queries'
+import EpisodioDestacado from '@/components/EpisodioDestacado'
 import {nombreTipo, urlTapa} from '@/lib/biblioteca'
 import TapaDocumento from '@/components/TapaDocumento'
 import InstitucionesAmigas from '@/components/InstitucionesAmigas'
@@ -28,11 +29,12 @@ export default async function Home() {
 
   // Si Sanity todavía no tiene contenido cargado, cada función devuelve vacío/null
   // y la página cae en los textos de reserva de abajo (no rompe el sitio).
-  const [publicaciones, efemeridesMes, archivo, documentos] = await Promise.all([
+  const [publicaciones, efemeridesMes, archivo, documentos, ultimoEpisodio] = await Promise.all([
     getPublicaciones().catch(() => ({destacada: null, recientes: []})),
     getEfemeridesDelMes(mes).catch(() => []),
     getArchivoEntries(3).catch(() => []),
     getDocumentosRecientes(4).catch(() => []),
+    getUltimoEpisodio().catch(() => null),
   ])
 
   const celdasDelMes = armarCeldasDelMes(hoy.getFullYear(), hoy.getMonth())
@@ -175,6 +177,14 @@ export default async function Home() {
           </div>
         </div>
       </div>
+
+      {ultimoEpisodio && (
+        <section className="section podcast-home" id="podcast">
+          <div className="wrap">
+            <EpisodioDestacado episodio={ultimoEpisodio} enHome />
+          </div>
+        </section>
+      )}
 
       <div className="redes-wrap" id="redes">
         <div className="wrap">

@@ -27,6 +27,7 @@ export default function Footer() {
               <li><a href="/#efemerides">Efemérides</a></li>
               <li><a href="/localidades">Mapa de las localidades</a></li>
               <li><a href="/biblioteca">Biblioteca digital</a></li>
+              <li><a href="/podcast">Podcast</a></li>
               <li><a href="/biblioteca/el-quilmero">Archivo El Quilmero</a></li>
             </ul>
           </div>

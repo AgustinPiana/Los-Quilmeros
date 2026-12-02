@@ -173,9 +173,47 @@ export async function getLocalidades() {
       },
       "documentos": *[_type == "documentoBiblioteca" && references(^._id)] | order(titulo asc)[0...6]{
         titulo, "slug": slug.current, autor, anio
+      },
+      "episodios": *[_type == "episodio" && references(^._id)] | order(fecha desc)[0...6]{
+        titulo, "slug": slug.current, numero
       }
     }`,
     {},
+    SIN_CACHE
+  )
+}
+
+// ---------- Podcast ----------
+
+const CAMPOS_EPISODIO = `titulo, "slug": slug.current, numero, fecha, linkYoutube, descripcion, imagen`
+
+// Todos los episodios, del más nuevo al más viejo.
+export async function getEpisodios() {
+  return client.fetch(
+    `*[_type == "episodio" && defined(slug.current)] | order(fecha desc){${CAMPOS_EPISODIO}}`,
+    {},
+    SIN_CACHE
+  )
+}
+
+// El último episodio, para la home.
+export async function getUltimoEpisodio() {
+  return client.fetch(
+    `*[_type == "episodio" && defined(slug.current)] | order(fecha desc)[0]{${CAMPOS_EPISODIO}}`,
+    {},
+    SIN_CACHE
+  )
+}
+
+// Un episodio puntual con su anterior y siguiente.
+export async function getEpisodioPorSlug(slug: string) {
+  return client.fetch(
+    `*[_type == "episodio" && slug.current == $slug][0]{
+      ${CAMPOS_EPISODIO}, invitados, "localidad": localidad->clave,
+      "anterior": *[_type == "episodio" && fecha < ^.fecha] | order(fecha desc)[0]{titulo, "slug": slug.current, numero},
+      "siguiente": *[_type == "episodio" && fecha > ^.fecha] | order(fecha asc)[0]{titulo, "slug": slug.current, numero}
+    }`,
+    {slug},
     SIN_CACHE
   )
 }
