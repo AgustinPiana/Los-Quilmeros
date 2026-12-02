@@ -590,6 +590,8 @@
 
   /* tira de la home: una fila que se desplaza de costado */
   .galeria-home{padding-bottom:72px;}
+  .galeria-home-vacia{display:flex;align-items:center;justify-content:space-between;gap:20px 40px;flex-wrap:wrap;}
+  .galeria-home-vacia p{margin:0;max-width:62ch;font-size:15.5px;color:#4b5f70;}
   .galeria-tira-wrap{max-width:1120px;margin:0 auto;padding:0 28px;}
   .galeria-tira{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;padding-bottom:6px;}
   .galeria-tira .galeria-foto{flex:0 0 auto;width:auto;height:280px;scroll-snap-align:start;}

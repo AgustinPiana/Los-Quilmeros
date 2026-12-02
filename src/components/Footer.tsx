@@ -1,5 +1,4 @@
 import Image from 'next/image'
-import InstitucionesAmigas from './InstitucionesAmigas'
 import {MAIL_ASOCIACION} from '@/lib/contacto'
 
 export default function Footer() {
@@ -63,7 +62,6 @@ export default function Footer() {
             </ul>
           </div>
         </div>
-        <InstitucionesAmigas compacta />
         <div className="footer-bottom">
           <span>Asociación de Historiadores &quot;Los Quilmeros&quot;</span>
           <span>

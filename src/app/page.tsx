@@ -193,19 +193,28 @@ export default async function Home() {
         </div>
       </div>
 
-      {!!fotosHome.length && (
-        <section className="section galeria-home" id="galeria">
-          <div className="wrap">
-            <div className="section-head">
-              <h2>Galería</h2>
-              <a className="ver-todo" href="/galeria">Ver la galería completa</a>
-            </div>
+      <section className="section galeria-home" id="galeria">
+        <div className="wrap">
+          <div className="section-head">
+            <h2>Galería</h2>
+            <a className="ver-todo" href="/galeria">Ver la galería completa</a>
           </div>
+          {!fotosHome.length && (
+            <div className="galeria-home-vacia">
+              <p>
+                Fotos históricas del partido de Quilmes: sus calles, edificios, celebraciones y su gente. Estamos
+                digitalizando el archivo de la asociación y muy pronto vas a poder recorrerlo acá.
+              </p>
+              <a className="boton" href="/galeria">Ir a la galería</a>
+            </div>
+          )}
+        </div>
+        {!!fotosHome.length && (
           <div className="galeria-tira-wrap">
             <GaleriaFotos fotos={fotosHome} variante="tira" />
           </div>
-        </section>
-      )}
+        )}
+      </section>
 
       {ultimoEpisodio && (
         <section className="section podcast-home" id="podcast">
