@@ -1,0 +1,15 @@
+{
+  "name": "los-quilmeros-bot",
+  "private": true,
+  "type": "module",
+  "description": "Bot que publica las efemérides del día en Instagram",
+  "scripts": {
+    "plan": "node efemerides.mjs plan",
+    "generar": "node efemerides.mjs generar",
+    "publicar": "node efemerides.mjs publicar",
+    "verificar": "node efemerides.mjs verificar"
+  },
+  "dependencies": {
+    "playwright": "^1.49.0"
+  }
+}

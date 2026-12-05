@@ -81,6 +81,23 @@ export default defineType({
       description: 'Si está activo y la fecha coincide con hoy, aparece en la tarjeta principal de la home.',
       initialValue: false,
     }),
+    defineField({
+      name: 'publicarEnRedes',
+      title: '¿Publicar en Instagram ese día?',
+      type: 'boolean',
+      description:
+        'Si está activo, el bot la publica sola en Instagram (posteo + historia) a la mañana del día de la efeméride.',
+      initialValue: true,
+    }),
+    defineField({
+      name: 'textoRedes',
+      title: 'Texto para Instagram (opcional)',
+      type: 'text',
+      rows: 5,
+      description:
+        'Lo que va debajo de la foto en Instagram. Si queda vacío, se usa el texto completo. La placa siempre muestra el título y el comienzo del texto.',
+      validation: (Rule) => Rule.max(1800),
+    }),
   ],
   preview: {
     select: {title: 'titulo', dia: 'dia', mes: 'mes', anio: 'anioHistorico'},

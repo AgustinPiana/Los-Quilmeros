@@ -30,3 +30,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# bot de Instagram (placas generadas y su rama aparte)
+bot/node_modules
+/placas
+.plan-bot.json

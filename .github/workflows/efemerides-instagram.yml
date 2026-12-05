@@ -1,0 +1,105 @@
+name: Efemérides en Instagram
+
+# Todos los días a las 9 de la mañana (hora argentina) publica las efemérides del día.
+# La segunda corrida es de respaldo por si GitHub demora o saltea la primera:
+# el registro de lo publicado evita que salga dos veces.
+on:
+  schedule:
+    - cron: '0 12 * * *'
+    - cron: '45 13 * * *'
+  workflow_dispatch:
+    inputs:
+      fecha:
+        description: 'Fecha a publicar (AAAA-MM-DD). Vacío = hoy.'
+        required: false
+      solo_verificar:
+        description: 'Solo probar la conexión con Instagram (no publica nada)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: efemerides-instagram
+  cancel-in-progress: false
+
+jobs:
+  efemerides:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      FECHA: ${{ github.event.inputs.fecha }}
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+      IG_API_HOST: ${{ secrets.IG_API_HOST }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Probar la conexión con Instagram (sin publicar)
+        if: ${{ github.event.inputs.solo_verificar == 'true' }}
+        run: node bot/efemerides.mjs verificar
+
+      - name: Ver qué toca hoy
+        if: ${{ github.event.inputs.solo_verificar != 'true' }}
+        id: plan
+        run: |
+          node bot/efemerides.mjs plan $FECHA | tee plan.txt
+          if grep -q 'no hay efemérides' plan.txt; then echo "hay=no" >> "$GITHUB_OUTPUT"; else echo "hay=si" >> "$GITHUB_OUTPUT"; fi
+
+      # Las placas y el registro de lo publicado viven en la rama "placas-instagram",
+      # así main no cambia todos los días y el sitio no se vuelve a publicar.
+      - name: Traer la rama de las placas
+        if: ${{ steps.plan.outputs.hay == 'si' }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git fetch --depth 1 origin placas-instagram; then
+            git worktree add -B placas-instagram placas FETCH_HEAD
+          else
+            git worktree add --orphan -b placas-instagram placas
+          fi
+          # Que Vercel no intente publicar esta rama
+          echo '{"git":{"deploymentEnabled":false}}' > placas/vercel.json
+
+      - uses: actions/setup-node@v4
+        if: ${{ steps.plan.outputs.hay == 'si' }}
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: bot/package-lock.json
+
+      - name: Instalar el navegador para las placas
+        if: ${{ steps.plan.outputs.hay == 'si' }}
+        run: |
+          npm ci --prefix bot
+          npx --prefix bot playwright install --with-deps chromium
+
+      - name: Armar las placas
+        if: ${{ steps.plan.outputs.hay == 'si' }}
+        run: node bot/efemerides.mjs generar $FECHA
+
+      - name: Subir las placas
+        if: ${{ steps.plan.outputs.hay == 'si' }}
+        id: subir
+        working-directory: placas
+        run: |
+          git add -A
+          git diff --cached --quiet || git commit -m "Placas $(TZ=America/Argentina/Buenos_Aires date '+%d/%m %H:%M')"
+          git push origin HEAD:placas-instagram
+          echo "ref=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Publicar en Instagram
+        if: ${{ steps.plan.outputs.hay == 'si' }}
+        env:
+          PLACAS_REF: ${{ steps.subir.outputs.ref }}
+        run: node bot/efemerides.mjs publicar
+
+      - name: Guardar el registro de lo publicado
+        if: ${{ steps.plan.outputs.hay == 'si' && always() }}
+        working-directory: placas
+        run: |
+          git add -A
+          git diff --cached --quiet && exit 0
+          git commit -m "Instagram: publicado $(TZ=America/Argentina/Buenos_Aires date '+%d/%m %H:%M')"
+          git push origin HEAD:placas-instagram
