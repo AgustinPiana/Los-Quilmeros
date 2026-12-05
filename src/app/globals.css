@@ -301,7 +301,7 @@
   .fb-post .cuando{font-size:11.5px;color:#7c8a96;}
   .fb-post p{font-size:14px;color:#334452;}
   .fb-cta-card{
-    background:#fff;border-radius:2px;
+    background:#fff;border-radius:20px;
     display:flex;align-items:center;gap:20px;flex-wrap:wrap;
     padding:26px 28px;
   }
@@ -648,12 +648,14 @@
 
   /* ---------- footer ---------- */
   footer{background:var(--azul-profundo);color:var(--marfil);padding:56px 0 28px;}
-  .footer-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:40px;padding-bottom:36px;border-bottom:1px solid rgba(245,241,232,.15);}
+  .footer-grid{display:grid;grid-template-columns:1.1fr 1.5fr .9fr;gap:40px;padding-bottom:36px;border-bottom:1px solid rgba(245,241,232,.15);}
   .footer-brand{display:flex;gap:14px;align-items:flex-start;}
   .footer-brand img{height:46px;width:auto;}
   .footer-brand p{margin-top:10px;font-size:13.5px;color:rgba(245,241,232,.7);max-width:34ch;}
   footer h5{font-family: var(--font-sans), sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--dorado-sol);margin-bottom:16px;font-weight:700;}
   footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;font-size:14px;color:rgba(245,241,232,.85);}
+  /* Explorar en dos columnas, para que el footer sea más corto */
+  footer ul.footer-explorar{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,auto);grid-auto-flow:column;gap:10px 28px;}
   footer ul a:hover{color:var(--dorado-sol);}
   .footer-bottom{
     display:flex;justify-content:space-between;padding-top:22px;font-size:12.5px;color:rgba(245,241,232,.55);

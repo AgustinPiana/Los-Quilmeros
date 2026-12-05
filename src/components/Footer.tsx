@@ -21,7 +21,7 @@ export default function Footer() {
           </div>
           <div>
             <h5>Explorar</h5>
-            <ul>
+            <ul className="footer-explorar">
               <li><a href="/institucion">Institución</a></li>
               <li><a href="/#publicaciones">Publicaciones</a></li>
               <li><a href="/#efemerides">Efemérides</a></li>

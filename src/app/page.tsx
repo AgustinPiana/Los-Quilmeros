@@ -67,11 +67,10 @@ export default async function Home() {
               <span className="label">Memoria e identidad local</span>
               <span className="rule" />
             </div>
-            <h1>La historia de Quilmes, viva.</h1>
+            <h1>Los Quilmeros</h1>
             <p className="lead">
-              Somos la Agrupación Los Quilmeros, un grupo de historiadores dedicado a investigar y difundir la
-              historia del partido de Quilmes. Este espacio reúne nuestras publicaciones, un calendario de
-              efemérides locales y el archivo completo de &quot;El Quilmero&quot;.
+              Somos una agrupación de historiadores dedicada a investigar y difundir la historia del partido de
+              Quilmes. Este espacio reúne nuestras publicaciones y un calendario de efemérides locales.
             </p>
           </div>
           <div className="hero-actions">
