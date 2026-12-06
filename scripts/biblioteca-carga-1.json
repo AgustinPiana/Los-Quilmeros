@@ -1,0 +1,115 @@
+[
+  {
+    "archivo": "HISTORIA DE  LOS QUILMEROS A5.pdf",
+    "titulo": "Historia de la Asociación «Agrupación de Historiadores Los Quilmeros»",
+    "autor": "Claudio Daniel Schbib",
+    "anio": "2026",
+    "tipo": "libro",
+    "tapa": true,
+    "descripcion": "Una historia llena de historias: la agrupación desde sus primeros encuentros, a fines de 2011, hasta hoy. Reúne sus actividades y publicaciones, las actas de sus reuniones, un anexo fotográfico y el origen de su bandera y su logo. Con prólogo de la Lic. Natalia Stadler."
+  },
+  {
+    "archivo": "LIBRO  CUNA DE HISTORIADORES (FINAL).pdf",
+    "titulo": "Quilmes: cuna de historiadores (1.ª parte)",
+    "autor": "Claudio Daniel Schbib",
+    "anio": "2024",
+    "tipo": "libro",
+    "tapa": true,
+    "descripcion": "Compilación, registro y archivo sobre los historiadores, investigadores y difusores locales de la historia del partido de Quilmes. Publicado por 13 Mil Pájaros Ediciones."
+  },
+  {
+    "archivo": "LIBRO 14HISTORIA-VILLA-AUGUSTA GENIOL ROSSO.pdf",
+    "titulo": "Villa Augusta: viñedos Rosso y Club A. Geniol",
+    "autor": "Claudio Daniel Schbib",
+    "anio": "2025",
+    "tipo": "libro",
+    "tapa": true,
+    "localidad": "ezpeleta",
+    "descripcion": "Parte de la serie «Ezpeleta, historia de nuestros barrios». La historia de Villa Augusta a través de los viñedos y bodegas Andrés Rosso e Hijos y del Club Atlético Geniol, con testimonios de socios y vecinos y aportes de descendientes de la familia Rosso."
+  },
+  {
+    "archivo": "LIBRO Fuego Sobre Fuego.pdf",
+    "titulo": "Fuego sobre fuego",
+    "autor": "Claudio Daniel Schbib",
+    "anio": "2022",
+    "tipo": "libro",
+    "tapa": true,
+    "localidad": "quilmes",
+    "descripcion": "La historia de Claudio «Tano» Rapino, bombero voluntario de Quilmes y excombatiente de Malvinas."
+  },
+  {
+    "archivo": "LIBRO MUJERES BOMBERAS FINAL pdf.pdf",
+    "titulo": "Mujeres bomberas… mujeres de fuego",
+    "autor": "Claudio Daniel Schbib",
+    "anio": "2021",
+    "tipo": "libro",
+    "tapa": true,
+    "localidad": "quilmes",
+    "descripcion": "Un aporte a la historia oral de las mujeres bomberas del partido de Quilmes. Ponencia presentada en la 3.ª Jornada de Historia Regional «El Antiguo Pago de la Magdalena», el 18 de septiembre de 2021."
+  },
+  {
+    "archivo": "Libro El otro yo del Retrato. Definitivo PDF.pdf",
+    "titulo": "El otro yo del retrato",
+    "autor": "Claudio Daniel Schbib",
+    "anio": "2020",
+    "tipo": "libro",
+    "tapa": true,
+    "descripcion": "Un aporte a la historia de los retratos de personalidades destacadas del partido de Quilmes, y un homenaje a los fotógrafos y retratistas que con sus imágenes guardaron la memoria del distrito."
+  },
+  {
+    "archivo": "Libro Historia de Ezpeleta 2°Parte. Final.pdf",
+    "titulo": "Historia de Ezpeleta. Parte segunda",
+    "autor": "Claudio Daniel Schbib",
+    "anio": "2020",
+    "tipo": "libro",
+    "tapa": true,
+    "localidad": "ezpeleta",
+    "descripcion": "Continuación de la historia de Ezpeleta: la estación ferroviaria, Severo Antíoco Ezpeleta, cartas y manuscritos, tradición oral, los barrios de la localidad y una sección de efemérides."
+  },
+  {
+    "archivo": "Libro Ezpeleta Aportes para su Historia COMPRIMIDO.pdf",
+    "titulo": "Ezpeleta: aportes para su historia",
+    "autor": "Claudio Daniel Schbib",
+    "anio": "2011",
+    "tipo": "libro",
+    "tapa": true,
+    "localidad": "ezpeleta",
+    "descripcion": "Investigación sobre los orígenes y el desarrollo de Ezpeleta, con documentos de archivo y testimonios de sus vecinos. Publicado por Tiempo Sur Ediciones."
+  },
+  {
+    "archivo": "HISTORIA DE LA ESTACIÓN EZPELETA Y SU ALJIBE.pdf",
+    "titulo": "Historia de la estación Ezpeleta y su aljibe",
+    "autor": "Claudio Daniel Schbib",
+    "anio": "2026",
+    "tipo": "documento",
+    "localidad": "ezpeleta",
+    "descripcion": "La llegada del ferrocarril a la zona, la venta de los terrenos a la empresa del Ferrocarril de la Ensenada y la fecha de inauguración de la estación Ezpeleta, a partir de documentos de archivo."
+  },
+  {
+    "archivo": "HISTORIA CRONOLÓGICA DEL HOSPITAL DE QUILMES.pdf",
+    "titulo": "Hospital de Quilmes, su historia cronológica",
+    "autor": "Claudio Daniel Schbib",
+    "anio": "2025",
+    "tipo": "documento",
+    "localidad": "quilmes",
+    "descripcion": "La historia del Hospital de Quilmes, escrita para su centenario. Continúa el trabajo de José Goldar y recorre el aporte de quienes lo hicieron posible, como el Dr. Isidoro Iriarte, el Dr. Pedro Elustondo y Allison Bell."
+  },
+  {
+    "archivo": "CENOTAFIO DE BOMBEROS.pdf",
+    "titulo": "Cenotafio al Bombero Voluntario del Partido de Quilmes",
+    "autor": "Claudio Daniel Schbib",
+    "anio": "2021",
+    "tipo": "documento",
+    "localidad": "ezpeleta",
+    "descripcion": "Reseña histórica del cenotafio del cementerio de Ezpeleta que homenajea a los bomberos voluntarios de todo el partido: Quilmes, Bernal, San Francisco Solano y La Florida."
+  },
+  {
+    "archivo": "FICHY SU HISTORIA (TERMINADO).pdf",
+    "titulo": "David «Fichy» Piriz: cuando el arte callejero se transforma en historia popular",
+    "autor": "Claudio Daniel Schbib",
+    "anio": "2021",
+    "tipo": "documento",
+    "localidad": "quilmes",
+    "descripcion": "Semblanza del bailarín de la peatonal Rivadavia de Quilmes, fallecido en 2021, con el testimonio de su madre y las notas que publicaron los medios locales."
+  }
+]
