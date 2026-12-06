@@ -32,32 +32,7 @@ export default async function BibliotecaPage() {
             podcast.
           </p>
 
-          <a className="coleccion" href="/biblioteca/el-quilmero">
-            <div className="coleccion-texto">
-              <div className="coleccion-etiqueta">Colección</div>
-              <h3>Archivo &quot;El Quilmero&quot;</h3>
-              <p>
-                Las notas del blog &quot;El Quilmero&quot;, buscables por título
-                {cantidadArchivo ? ` — ${cantidadArchivo} notas` : ''}.
-              </p>
-            </div>
-            <span className="coleccion-ir">Entrar al archivo →</span>
-          </a>
-
-          <a className="coleccion" href="/biblioteca/podcast">
-            <div className="coleccion-texto">
-              <div className="coleccion-etiqueta">Colección</div>
-              <h3>Podcast</h3>
-              <p>
-                {podcast?.cantidad
-                  ? `${podcast.cantidad} episodio${podcast.cantidad === 1 ? '' : 's'} — el último: "${podcast.ultimo?.titulo}".`
-                  : 'Charlas sobre la historia de Quilmes. Muy pronto, el primer episodio.'}
-              </p>
-            </div>
-            <span className="coleccion-ir">Escuchar el podcast →</span>
-          </a>
-
-          <div className="biblio-sub" id="documentos">
+          <div className="biblio-sub biblio-sub-primera" id="documentos">
             <h3>Nuestra biblioteca</h3>
           </div>
           {documentos?.length ? (
@@ -68,6 +43,33 @@ export default async function BibliotecaPage() {
               de Google Drive de cada uno.
             </p>
           )}
+
+          <div className="colecciones">
+            <a className="coleccion" href="/biblioteca/podcast">
+              <div className="coleccion-texto">
+                <div className="coleccion-etiqueta">Colección</div>
+                <h3>Podcast</h3>
+                <p>
+                  {podcast?.cantidad
+                    ? `${podcast.cantidad} episodio${podcast.cantidad === 1 ? '' : 's'} — el último: "${podcast.ultimo?.titulo}".`
+                    : 'Charlas sobre la historia de Quilmes. Muy pronto, el primer episodio.'}
+                </p>
+              </div>
+              <span className="coleccion-ir">Escuchar el podcast →</span>
+            </a>
+
+            <a className="coleccion" href="/biblioteca/el-quilmero">
+              <div className="coleccion-texto">
+                <div className="coleccion-etiqueta">Colección</div>
+                <h3>Archivo &quot;El Quilmero&quot;</h3>
+                <p>
+                  Las notas del blog &quot;El Quilmero&quot;, buscables por título
+                  {cantidadArchivo ? ` — ${cantidadArchivo} notas` : ''}.
+                </p>
+              </div>
+              <span className="coleccion-ir">Entrar al archivo →</span>
+            </a>
+          </div>
         </div>
       </section>
       <Footer />

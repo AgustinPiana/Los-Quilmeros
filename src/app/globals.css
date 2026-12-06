@@ -403,6 +403,7 @@
     margin:52px 0 22px;
   }
   .biblio-sub h3{font-size:21px;}
+  .colecciones{margin-top:72px;}
   .biblio-sub .ver-todo{font-size:13px;font-weight:600;color:var(--azul-quilmes);}
   .estante-home + .biblio-sub{margin-top:44px;}
   .archivo-wrap .biblio-intro{margin-bottom:32px;}
