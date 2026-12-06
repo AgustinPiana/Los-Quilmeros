@@ -483,6 +483,17 @@
   .mapa-fuente a{text-decoration:underline;}
 
   .ficha-col{scroll-margin-top:90px;}
+  /* Biblioteca: el mapa filtra por localidad */
+  .biblio-con-mapa{display:grid;grid-template-columns:minmax(260px,340px) 1fr;gap:48px;align-items:start;}
+  .mapa-filtro{position:sticky;top:96px;}
+  .mapa-filtro-ayuda{font-size:13.5px;color:#5a5142;margin:0 0 10px;}
+  .mapa-filtro .mapa-svg{max-height:calc(100vh - 200px);}
+  .mapa-filtro .mapa-etiqueta{font-size:25px;}
+  .mapa-localidad.sin-titulos{fill:#efe9db;}
+  .mapa-localidad.sin-titulos.encima{fill:#dfe7ee;}
+  .mapa-localidad.sin-titulos.elegida{fill:var(--azul-quilmes);}
+  .biblio-resultados{min-width:0;scroll-margin-top:90px;}
+  .biblio-con-mapa .estante{grid-template-columns:repeat(3,1fr);}
   .ficha-vacia h2,.ficha h2{font-size:34px;margin-top:8px;line-height:1.2;}
   .ficha-vacia p{margin-top:16px;font-size:15.5px;color:#4b5f70;max-width:46ch;}
   .ficha{animation:subir .5s cubic-bezier(.2,.7,.2,1) both;}
@@ -635,9 +646,9 @@
 
   /* ---------- instituciones amigas ---------- */
   .amigas{background:#fff;border-top:1px solid var(--linea);padding:44px 0;}
-  .amigas-inner{display:flex;align-items:center;justify-content:space-between;gap:24px 48px;flex-wrap:wrap;}
+  .amigas-inner{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;text-align:center;}
   .amigas-titulo{font-family:var(--font-sans),sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#7c8a96;font-weight:700;}
-  .amigas-logos{display:flex;align-items:center;gap:28px 56px;flex-wrap:wrap;}
+  .amigas-logos{display:flex;align-items:center;justify-content:center;gap:28px 56px;flex-wrap:wrap;}
   .amigas-logos img{height:72px;width:auto;filter:grayscale(1);opacity:.8;transition:filter .3s,opacity .3s;}
   .amigas-logos a:hover img{filter:none;opacity:1;}
   .amigas-nombre{font-family:var(--font-serif),serif;font-size:15px;max-width:24ch;display:block;}
@@ -732,6 +743,9 @@
     .documento-datos h1{font-size:26px;}
     .documento-lector iframe{height:70vh;min-height:420px;}
     .mapa-layout{grid-template-columns:1fr;gap:36px;}
+    .biblio-con-mapa{grid-template-columns:1fr;gap:28px;}
+    .mapa-filtro{position:static;max-width:420px;margin:0 auto;width:100%;}
+    .biblio-con-mapa .estante{grid-template-columns:1fr 1fr;}
     .ep-destacado{grid-template-columns:1fr;gap:24px;}
     .albumes{grid-template-columns:1fr 1fr;gap:28px 16px;}
     .galeria-mosaico{columns:2 140px;column-gap:10px;}
@@ -765,6 +779,19 @@
     .section-head .ver-todo{white-space:normal;}
     .redes-head h2{font-size:22px;}
     .footer-bottom{flex-direction:column;align-items:flex-start;gap:8px;}
+    /* Footer corto en el celular: sin bajada, contacto en renglón corrido */
+    footer{padding:40px 0 22px;}
+    .footer-grid{gap:24px;padding-bottom:24px;}
+    .footer-brand p{display:none;}
+    .footer-brand img{height:36px;}
+    footer h5{margin-bottom:10px;}
+    footer ul{gap:8px;font-size:13.5px;}
+    footer ul.footer-contacto{flex-direction:row;flex-wrap:wrap;gap:8px 18px;}
+    footer ul.footer-contacto .footer-lugar{display:none;}
+    .footer-bottom{padding-top:16px;gap:4px;}
+    /* Instagram, WhatsApp y Mail en una misma fila */
+    .redes-iconos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+    .red-icono{flex-direction:column;justify-content:center;gap:6px;padding:12px 6px;font-size:13px;border-radius:16px;}
   }
 
   @media (max-width:480px){

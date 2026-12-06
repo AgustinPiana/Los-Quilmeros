@@ -1,0 +1,68 @@
+{
+  "titulo": "Quilmes de antes",
+  "descripcion": "Fotografías antiguas del pueblo y la estación de Quilmes, entre fines del siglo XIX y 1939. Todas son de dominio público y provienen de Wikimedia Commons.",
+  "fotos": [
+    {
+      "commons": "File:Quilmes train station 1890s.JPG",
+      "epigrafe": "La estación Quilmes del Ferrocarril de Buenos Aires al Puerto de la Ensenada",
+      "anio": 1890,
+      "aproximado": true,
+      "localidad": "quilmes",
+      "descripcion": "La estación original, cuando todavía pertenecía al Ferrocarril de Buenos Aires al Puerto de la Ensenada."
+    },
+    {
+      "commons": "File:Quilmes calle Mitre.jpg",
+      "epigrafe": "Calle Mitre, en el pueblo de Quilmes",
+      "anio": 1900,
+      "aproximado": true,
+      "localidad": "quilmes",
+      "destacada": true
+    },
+    {
+      "commons": "File:Quilmes fc.sud.jpg",
+      "epigrafe": "La estación Quilmes, remodelada por el Ferrocarril del Sud",
+      "anio": 1900,
+      "aproximado": true,
+      "localidad": "quilmes"
+    },
+    {
+      "commons": "File:Estacion quilmes y pueblo 1910.jpg",
+      "epigrafe": "La estación y el pueblo de Quilmes",
+      "anio": 1910,
+      "localidad": "quilmes",
+      "destacada": true
+    },
+    {
+      "commons": "File:Tranvia en quilmes 1915.jpg",
+      "epigrafe": "Un tranvía por las calles de Quilmes",
+      "anio": 1915,
+      "localidad": "quilmes",
+      "destacada": true
+    },
+    {
+      "commons": "File:Estacion quilmes fcs edificio.jpg",
+      "epigrafe": "El edificio de la estación Quilmes",
+      "anio": 1920,
+      "localidad": "quilmes"
+    },
+    {
+      "commons": "File:Estacion quilmes 1920.jpg",
+      "epigrafe": "La estación Quilmes",
+      "anio": 1920,
+      "localidad": "quilmes"
+    },
+    {
+      "commons": "File:Estacion quilmes exterior 1930.jpg",
+      "epigrafe": "Frente de la estación Quilmes",
+      "anio": 1930,
+      "localidad": "quilmes"
+    },
+    {
+      "commons": "File:Estacion quilmes fcs 1939.jpg",
+      "epigrafe": "Pasajeros en la estación Quilmes",
+      "anio": 1939,
+      "localidad": "quilmes",
+      "destacada": true
+    }
+  ]
+}

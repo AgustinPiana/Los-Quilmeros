@@ -25,7 +25,7 @@ export default function Footer() {
               <li><a href="/institucion">Institución</a></li>
               <li><a href="/#publicaciones">Publicaciones</a></li>
               <li><a href="/#efemerides">Efemérides</a></li>
-              <li><a href="/localidades">Mapa de las localidades</a></li>
+              <li><a href="/biblioteca#documentos">Bibliografía por localidad</a></li>
               <li><a href="/biblioteca">Biblioteca Digital</a></li>
               <li><a href="/galeria">Galería</a></li>
               <li><a href="/biblioteca/podcast">Podcast</a></li>
@@ -34,7 +34,7 @@ export default function Footer() {
           </div>
           <div>
             <h5>Contacto</h5>
-            <ul>
+            <ul className="footer-contacto">
               <li>
                 <a href="https://www.facebook.com/groups/589317591242180/" target="_blank" rel="noopener">
                   Página de Facebook
@@ -58,7 +58,7 @@ export default function Footer() {
               <li>
                 {MAIL_ASOCIACION ? <a href={`mailto:${MAIL_ASOCIACION}`}>{MAIL_ASOCIACION}</a> : 'Correo de la asociación'}
               </li>
-              <li>Quilmes, Buenos Aires</li>
+              <li className="footer-lugar">Quilmes, Buenos Aires</li>
             </ul>
           </div>
         </div>

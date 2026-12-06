@@ -27,7 +27,7 @@ const TEXTOS = [
   '.coleccion',
   '.biblio-sub',
   '.amigas-inner',
-  '.mapa-col',
+  '.mapa-filtro',
   '.publicacion-detalle .cuerpo > *',
   '.footer-grid > *',
 ].join(',')

@@ -54,8 +54,8 @@ export default async function DocumentoPage({params}: {params: {slug: string}}) 
                   {drive?.tipo === 'carpeta' ? 'Abrir la carpeta en Google Drive' : 'Abrir en Google Drive'}
                 </a>
                 {localidad && (
-                  <a className="boton-secundario" href={`/localidades?l=${doc.localidad}`}>
-                    Ver {localidad} en el mapa
+                  <a className="boton-secundario" href={`/biblioteca?localidad=${doc.localidad}#documentos`}>
+                    Más sobre {localidad}
                   </a>
                 )}
               </div>

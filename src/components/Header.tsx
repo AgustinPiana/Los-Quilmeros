@@ -26,7 +26,6 @@ export default function Header() {
         <nav className={abierto ? 'nav-abierto' : ''}>
           <a href="/#publicaciones" onClick={cerrar}>Publicaciones</a>
           <a href="/#efemerides" onClick={cerrar}>Efemérides</a>
-          <a href="/localidades" onClick={cerrar}>Localidades</a>
           <a href="/biblioteca" onClick={cerrar}>Biblioteca Digital</a>
           <a href="/galeria" onClick={cerrar}>Galería</a>
           <a href="/institucion" onClick={cerrar}>Institución</a>

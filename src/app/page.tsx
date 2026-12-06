@@ -69,7 +69,7 @@ export default async function Home() {
               <span className="label">Memoria e identidad local</span>
               <span className="rule" />
             </div>
-            <h1>Los Quilmeros</h1>
+            <h1>Asociación Los Quilmeros</h1>
             <p className="lead">
               Somos una agrupación de historiadores dedicada a investigar y difundir la historia del partido de
               Quilmes. Este espacio reúne nuestras publicaciones y un calendario de efemérides locales.

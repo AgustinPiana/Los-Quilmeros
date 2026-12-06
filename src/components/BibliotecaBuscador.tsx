@@ -1,7 +1,8 @@
 'use client'
 
-import {useEffect, useMemo, useState} from 'react'
+import {useEffect, useMemo, useRef, useState} from 'react'
 import TapaDocumento from './TapaDocumento'
+import MapaFiltro from './MapaFiltro'
 import {nombreLocalidad} from '@/lib/localidades'
 
 export type DocumentoLista = {
@@ -21,6 +22,7 @@ export default function BibliotecaBuscador({documentos}: {documentos: DocumentoL
   const [busqueda, setBusqueda] = useState('')
   const [tipo, setTipo] = useState('')
   const [localidad, setLocalidad] = useState('')
+  const resultadosRef = useRef<HTMLDivElement>(null)
 
   // /biblioteca?localidad=bernal: la bibliografía de una localidad (el botón de su ficha en el mapa).
   useEffect(() => {
@@ -28,12 +30,26 @@ export default function BibliotecaBuscador({documentos}: {documentos: DocumentoL
     if (l && nombreLocalidad(l)) setLocalidad(l)
   }, [])
 
-  const quitarLocalidad = () => {
-    setLocalidad('')
+  // Elegir en el mapa (o soltar con ''). Queda en la URL para poder compartir el link.
+  const elegirLocalidad = (clave: string) => {
+    setLocalidad(clave)
     const url = new URL(window.location.href)
-    url.searchParams.delete('localidad')
+    if (clave) url.searchParams.set('localidad', clave)
+    else url.searchParams.delete('localidad')
     window.history.replaceState(null, '', url)
+    // En el celular el mapa queda arriba de la lista: la acercamos.
+    if (clave && window.innerWidth < 860) {
+      requestAnimationFrame(() => resultadosRef.current?.scrollIntoView({behavior: 'smooth', block: 'start'}))
+    }
   }
+  const quitarLocalidad = () => elegirLocalidad('')
+
+  // Cuántos títulos tiene cada localidad, para el mapa.
+  const cantidades = useMemo(() => {
+    const c: Record<string, number> = {}
+    documentos.forEach((d) => d.localidad && (c[d.localidad] = (c[d.localidad] || 0) + 1))
+    return c
+  }, [documentos])
 
   // Solo se ofrecen como filtro los tipos que efectivamente tienen documentos.
   const tipos = useMemo(() => {
@@ -53,7 +69,9 @@ export default function BibliotecaBuscador({documentos}: {documentos: DocumentoL
   }, [busqueda, tipo, localidad, documentos])
 
   return (
-    <div>
+    <div className="biblio-con-mapa">
+      <MapaFiltro elegida={localidad} onElegir={elegirLocalidad} cantidades={cantidades} />
+      <div className="biblio-resultados" ref={resultadosRef}>
       {localidad && (
         <div className="biblio-localidad">
           <h3>Bibliografía de {nombreLocalidad(localidad)}</h3>
@@ -105,6 +123,7 @@ export default function BibliotecaBuscador({documentos}: {documentos: DocumentoL
             : 'No encontramos ningún documento con esa búsqueda. Probá con otra palabra.'}
         </p>
       )}
+      </div>
     </div>
   )
 }

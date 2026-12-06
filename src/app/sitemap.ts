@@ -27,7 +27,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     {url: `${BASE_URL}/institucion`, changeFrequency: 'monthly'},
     {url: `${BASE_URL}/publicaciones`, changeFrequency: 'weekly'},
     {url: `${BASE_URL}/efemerides`, changeFrequency: 'monthly'},
-    {url: `${BASE_URL}/localidades`, changeFrequency: 'monthly'},
     {url: `${BASE_URL}/biblioteca/podcast`, changeFrequency: 'weekly'},
     {url: `${BASE_URL}/galeria`, changeFrequency: 'weekly'},
     {url: `${BASE_URL}/biblioteca`, changeFrequency: 'weekly'},

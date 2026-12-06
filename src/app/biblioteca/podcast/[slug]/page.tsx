@@ -53,8 +53,8 @@ export default async function EpisodioPage({params}: {params: {slug: string}}) {
               Ver en YouTube
             </a>
             {localidad && (
-              <a className="boton-secundario" href={`/localidades?l=${ep.localidad}`}>
-                Ver {localidad} en el mapa
+              <a className="boton-secundario" href={`/biblioteca?localidad=${ep.localidad}#documentos`}>
+                Bibliografía de {localidad}
               </a>
             )}
           </div>
