@@ -58,7 +58,7 @@ export default async function BibliotecaPage() {
           </a>
 
           <div className="biblio-sub" id="documentos">
-            <h3>Documentos digitalizados</h3>
+            <h3>Nuestra biblioteca</h3>
           </div>
           {documentos?.length ? (
             <BibliotecaBuscador documentos={documentos.map(paraEstante)} />

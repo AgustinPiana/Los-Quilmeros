@@ -1,5 +1,5 @@
 import Image from 'next/image'
-import {getPublicaciones, getEfemeridesDelMes, getArchivoEntries, getDocumentosRecientes, getUltimoEpisodio, getGaleria, getEpisodios} from '@/lib/queries'
+import {getPublicaciones, getEfemeridesDelMes, getArchivoEntries, getDocumentosRecientesPorTipo, getUltimoEpisodio, getGaleria, getEpisodios} from '@/lib/queries'
 import {episodioComoPublicacion} from '@/lib/podcast'
 import {MAIL_ASOCIACION} from '@/lib/contacto'
 import GaleriaFotos from '@/components/GaleriaFotos'
@@ -37,7 +37,9 @@ export default async function Home() {
     getPublicaciones().catch(() => ({destacada: null, recientes: []})),
     getEfemeridesDelMes(mes).catch(() => []),
     getArchivoEntries(3).catch(() => []),
-    getDocumentosRecientes(4).catch(() => []),
+    Promise.all([getDocumentosRecientesPorTipo(true, 2), getDocumentosRecientesPorTipo(false, 2)])
+      .then(([libros, otros]) => [...libros, ...otros])
+      .catch(() => []),
     getUltimoEpisodio().catch(() => null),
     getGaleria().catch(() => null),
     getEpisodios().catch(() => []),
@@ -307,6 +309,12 @@ export default async function Home() {
             Libros, revistas y documentos sobre la historia de Quilmes, digitalizados y de libre acceso.
           </p>
 
+          {!!documentos?.length && (
+            <div className="biblio-sub biblio-sub-primera">
+              <h3>Nuestra biblioteca</h3>
+              <a className="ver-todo" href="/biblioteca#documentos">Ver todos los libros y documentos</a>
+            </div>
+          )}
           {!!documentos?.length && (
             <div className="estante estante-home">
               {documentos.map((d: any) => (

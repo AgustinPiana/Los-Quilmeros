@@ -133,6 +133,15 @@ export async function getDocumentosRecientes(cantidad = 4) {
   )
 }
 
+// Los últimos libros (esLibro) o los últimos de los demás tipos, para la home.
+export async function getDocumentosRecientesPorTipo(esLibro: boolean, cantidad = 2) {
+  return client.fetch(
+    `*[_type == "documentoBiblioteca" && defined(slug.current) && (tipo == "libro") == $esLibro] | order(coalesce(fechaCarga, _createdAt) desc)[0...$cantidad]{${CAMPOS_DOCUMENTO}}`,
+    {esLibro, cantidad},
+    SIN_CACHE
+  )
+}
+
 // Todos los documentos, para la página de la biblioteca (con buscador).
 export async function getDocumentosTodos() {
   return client.fetch(

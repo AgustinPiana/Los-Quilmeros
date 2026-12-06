@@ -339,15 +339,15 @@
   }
   .archivo-card{
     background:#faf6ec;border:1px solid var(--linea);padding:22px 22px 24px;
-    position:relative;
+    position:relative;display:flex;flex-direction:column;
   }
   .archivo-card .etiqueta{
     font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#8a7c5c;font-weight:700;
   }
   .archivo-card h4{font-family: var(--font-serif), serif;font-size:17px;line-height:1.35;margin-top:10px;}
-  .archivo-card p{margin-top:10px;font-size:13.5px;color:#5a5142;}
+  .archivo-card p{margin:10px 0 16px;font-size:13.5px;color:#5a5142;}
   .archivo-card .fuente{
-    margin-top:16px;display:flex;justify-content:space-between;align-items:center;
+    margin-top:auto;display:flex;justify-content:space-between;align-items:center;
     font-size:12px;color:#8a7c5c;border-top:1px solid var(--linea);padding-top:12px;
   }
   .archivo-card .fuente a{font-weight:600;color:var(--rojo-cadena);}
@@ -386,7 +386,7 @@
 
   /* ---------- biblioteca digital ---------- */
   .biblioteca-page{background:var(--marfil-sombra);}
-  .biblio-intro{max-width:64ch;font-size:15px;color:#5a5142;margin-top:-12px;margin-bottom:36px;}
+  .biblio-intro{max-width:none;font-size:15px;color:#5a5142;margin-top:-12px;margin-bottom:36px;}
   .coleccion{
     display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;
     padding:28px 0;border-top:2px solid var(--azul-profundo);border-bottom:1px solid var(--linea);
@@ -406,6 +406,7 @@
   .biblio-sub .ver-todo{font-size:13px;font-weight:600;color:var(--azul-quilmes);}
   .estante-home + .biblio-sub{margin-top:44px;}
   .archivo-wrap .biblio-intro{margin-bottom:32px;}
+  .biblio-sub.biblio-sub-primera{margin-top:0;}
 
   .biblio-filtros{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;margin-bottom:32px;}
   .biblio-filtros .archivo-buscador{flex:1 1 320px;}
