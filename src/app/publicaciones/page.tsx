@@ -6,8 +6,8 @@ import {episodioComoPublicacion} from '@/lib/podcast'
 import {urlFor} from '@/lib/sanity'
 
 export const metadata: Metadata = {
-  title: 'Publicaciones — Asociación Los Quilmeros',
-  description: 'Todas las publicaciones de la Asociación Los Quilmeros sobre la historia de Quilmes.',
+  title: 'Publicaciones — Agrupación de Historiadores Los Quilmeros',
+  description: 'Todas las publicaciones de la Agrupación de Historiadores Los Quilmeros sobre la historia de Quilmes.',
 }
 
 export default async function PublicacionesPage() {

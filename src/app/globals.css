@@ -84,6 +84,8 @@
   }
   .hero-eyebrow .rule{flex:1;height:2px;background:var(--dorado-sol);opacity:.5;}
   .hero h1{color:#fff;font-size:40px;line-height:1.15;letter-spacing:-.01em;white-space:nowrap;}
+  .hero-corte{display:none;}
+  @media (min-width:861px){.hero-corte{display:inline;}}
   .hero p.lead{
     font-size:17px;margin-top:20px;color:rgba(255,255,255,.88);
   }

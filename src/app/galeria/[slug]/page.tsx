@@ -14,7 +14,7 @@ async function buscarAlbum(slug: string) {
 export async function generateMetadata({params}: {params: {slug: string}}): Promise<Metadata> {
   const album = await buscarAlbum(params.slug)
   return {
-    title: album ? `${album.titulo} — Galería Los Quilmeros` : 'Galería — Asociación Los Quilmeros',
+    title: album ? `${album.titulo} — Galería Los Quilmeros` : 'Galería — Agrupación de Historiadores Los Quilmeros',
     description: album?.descripcion?.slice(0, 160),
     openGraph: album?.portada ? {images: [album.portada.chica]} : undefined,
   }

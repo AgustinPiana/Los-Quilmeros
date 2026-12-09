@@ -9,7 +9,7 @@ const MESES = [
 ]
 
 export const metadata: Metadata = {
-  title: 'Calendario de efemérides — Asociación Los Quilmeros',
+  title: 'Calendario de efemérides — Agrupación de Historiadores Los Quilmeros',
   description: 'Todas las efemérides de la historia de Quilmes, organizadas por mes.',
 }
 

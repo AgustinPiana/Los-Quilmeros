@@ -69,7 +69,10 @@ export default async function Home() {
               <span className="label">Memoria e identidad local</span>
               <span className="rule" />
             </div>
-            <h1>Asociación Los Quilmeros</h1>
+            <h1>
+              Agrupación de Historiadores <br className="hero-corte" />
+              Los Quilmeros
+            </h1>
             <p className="lead">
               Somos una agrupación de historiadores dedicada a investigar y difundir la historia del partido de
               Quilmes. Este espacio reúne nuestras publicaciones y un calendario de efemérides locales.
@@ -82,7 +85,7 @@ export default async function Home() {
               target="_blank"
               rel="noopener"
             >
-              Sumate a la asociación →
+              Sumate a la agrupación →
             </a>
             <a className="hero-cta-secondary" href="/publicaciones">Ver nuestras publicaciones</a>
           </div>
@@ -204,7 +207,7 @@ export default async function Home() {
             <div className="galeria-home-vacia">
               <p>
                 Fotos históricas del partido de Quilmes: sus calles, edificios, celebraciones y su gente. Estamos
-                digitalizando el archivo de la asociación y muy pronto vas a poder recorrerlo acá.
+                digitalizando el archivo de la agrupación y muy pronto vas a poder recorrerlo acá.
               </p>
               <a className="boton" href="/galeria">Ir a la galería</a>
             </div>
@@ -242,7 +245,7 @@ export default async function Home() {
                 </svg>
               </div>
               <div className="fb-cta-texto">
-                <strong>Asociación Los Quilmeros</strong>
+                <strong>Agrupación de Historiadores Los Quilmeros</strong>
                 <p>Grupo público en Facebook, con más de 800 integrantes.</p>
               </div>
               <a

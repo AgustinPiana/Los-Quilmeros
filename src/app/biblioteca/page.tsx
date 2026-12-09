@@ -6,7 +6,7 @@ import {getDocumentosTodos, getCantidadArchivo, getResumenPodcast} from '@/lib/q
 import {paraEstante} from '@/lib/biblioteca'
 
 export const metadata: Metadata = {
-  title: 'Biblioteca Digital — Asociación Los Quilmeros',
+  title: 'Biblioteca Digital — Agrupación de Historiadores Los Quilmeros',
   description:
     'Libros, revistas y documentos sobre la historia de Quilmes, digitalizados y de libre acceso. Incluye el archivo completo de "El Quilmero".',
 }
@@ -28,7 +28,7 @@ export default async function BibliotecaPage() {
           </div>
           <p className="biblio-intro">
             Libros, revistas, folletos y documentos sobre la historia del partido de Quilmes, digitalizados por la
-            asociación para que cualquiera pueda consultarlos, junto con el archivo de &quot;El Quilmero&quot; y nuestro
+            agrupación para que cualquiera pueda consultarlos, junto con el archivo de &quot;El Quilmero&quot; y nuestro
             podcast.
           </p>
 

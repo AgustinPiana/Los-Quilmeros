@@ -10,7 +10,7 @@ import {urlFor} from '@/lib/sanity'
 export async function generateMetadata({params}: {params: {slug: string}}): Promise<Metadata> {
   const publicacion = await getPublicacionPorSlug(params.slug).catch(() => null)
   return {
-    title: publicacion ? `${publicacion.titulo} — Asociación Los Quilmeros` : 'Publicación — Asociación Los Quilmeros',
+    title: publicacion ? `${publicacion.titulo} — Agrupación de Historiadores Los Quilmeros` : 'Publicación — Agrupación de Historiadores Los Quilmeros',
     description: publicacion?.resumen,
   }
 }

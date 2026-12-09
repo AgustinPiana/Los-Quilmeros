@@ -6,8 +6,8 @@ import {getEpisodios} from '@/lib/queries'
 import {fechaEpisodio, idYoutube, imagenEpisodio, resumenEpisodio} from '@/lib/podcast'
 
 export const metadata: Metadata = {
-  title: 'Podcast — Biblioteca Digital — Asociación Los Quilmeros',
-  description: 'El podcast de la Asociación Los Quilmeros: charlas sobre la historia del partido de Quilmes.',
+  title: 'Podcast — Biblioteca Digital — Agrupación de Historiadores Los Quilmeros',
+  description: 'El podcast de la Agrupación de Historiadores Los Quilmeros: charlas sobre la historia del partido de Quilmes.',
 }
 
 export default async function PodcastPage() {

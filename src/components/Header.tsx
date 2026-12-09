@@ -13,13 +13,13 @@ export default function Header() {
         <a className="brand" href="/">
           <Image
             src="/isotipo.png"
-            alt="Isotipo Asociación Los Quilmeros"
+            alt="Isotipo Agrupación de Historiadores Los Quilmeros"
             width={720}
             height={376}
             priority
           />
           <div className="brand-text">
-            <div className="eyebrow">Asociación</div>
+            <div className="eyebrow">Agrupación de Historiadores</div>
             <div className="name">Los Quilmeros</div>
           </div>
         </a>

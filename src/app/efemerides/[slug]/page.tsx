@@ -23,7 +23,7 @@ const CATEGORIAS: Record<string, string> = {
 export async function generateMetadata({params}: {params: {slug: string}}): Promise<Metadata> {
   const efemeride = await getEfemeridePorSlug(params.slug).catch(() => null)
   return {
-    title: efemeride ? `${efemeride.titulo} — Asociación Los Quilmeros` : 'Efeméride — Asociación Los Quilmeros',
+    title: efemeride ? `${efemeride.titulo} — Agrupación de Historiadores Los Quilmeros` : 'Efeméride — Agrupación de Historiadores Los Quilmeros',
   }
 }
 

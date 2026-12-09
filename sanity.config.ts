@@ -5,7 +5,7 @@ import {schemaTypes} from './sanity/schemaTypes'
 
 export default defineConfig({
   name: 'quilmeros',
-  title: 'Asociación Los Quilmeros',
+  title: 'Agrupación de Historiadores Los Quilmeros',
 
   projectId: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID || 'TU_PROJECT_ID',
   dataset: process.env.NEXT_PUBLIC_SANITY_DATASET || 'production',

@@ -18,13 +18,13 @@ const montserrat = Montserrat({
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://losquilmeros.com.ar'),
-  title: 'Asociación Los Quilmeros',
+  title: 'Agrupación de Historiadores Los Quilmeros',
   description: 'Investigación, historia y patrimonio del partido de Quilmes.',
   openGraph: {
-    title: 'Asociación Los Quilmeros',
+    title: 'Agrupación de Historiadores Los Quilmeros',
     description: 'Investigación, historia y patrimonio del partido de Quilmes.',
     url: '/',
-    siteName: 'Asociación Los Quilmeros',
+    siteName: 'Agrupación de Historiadores Los Quilmeros',
     locale: 'es_AR',
     type: 'website',
     images: ['/isotipo.png'],
@@ -38,8 +38,8 @@ export const metadata: Metadata = {
 const datosEstructurados = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
-  name: 'Asociación Los Quilmeros',
-  alternateName: 'Agrupación Los Quilmeros',
+  name: 'Agrupación de Historiadores Los Quilmeros',
+  alternateName: ['Los Quilmeros', 'Agrupación Los Quilmeros'],
   url: 'https://losquilmeros.com.ar',
   logo: 'https://losquilmeros.com.ar/isotipo.png',
   description: 'Investigación, historia y patrimonio del partido de Quilmes.',

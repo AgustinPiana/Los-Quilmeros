@@ -1,4 +1,4 @@
-# Sitio Asociación Los Quilmeros
+# Sitio Agrupación de Historiadores Los Quilmeros
 
 Next.js 14 + Sanity (panel de administración embebido en `/studio`).
 

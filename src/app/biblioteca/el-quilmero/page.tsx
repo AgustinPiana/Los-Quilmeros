@@ -5,7 +5,7 @@ import ArchivoBuscador from '@/components/ArchivoBuscador'
 import {getArchivoEntriesTodas} from '@/lib/queries'
 
 export const metadata: Metadata = {
-  title: 'Archivo "El Quilmero" — Biblioteca Digital — Asociación Los Quilmeros',
+  title: 'Archivo "El Quilmero" — Biblioteca Digital — Agrupación de Historiadores Los Quilmeros',
   description: 'Todas las notas importadas del blog "El Quilmero", buscables por título.',
 }
 

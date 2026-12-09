@@ -6,8 +6,8 @@ import {getInstitucion, getAutoridades} from '@/lib/queries'
 import {urlFor} from '@/lib/sanity'
 
 export const metadata: Metadata = {
-  title: 'Institución — Asociación Los Quilmeros',
-  description: 'Historia de la fundación, la bandera y su simbología, y las autoridades de la Asociación Los Quilmeros.',
+  title: 'Institución — Agrupación de Historiadores Los Quilmeros',
+  description: 'Historia de la fundación, la bandera y su simbología, y las autoridades de la Agrupación de Historiadores Los Quilmeros.',
 }
 
 export default async function InstitucionPage() {
@@ -17,8 +17,8 @@ export default async function InstitucionPage() {
   ])
 
   const bandera = institucion?.bandera
-    ? {src: urlFor(institucion.bandera).width(720).height(376).url(), alt: 'Bandera de la Asociación Los Quilmeros'}
-    : {src: '/isotipo.png', alt: 'Bandera de la Asociación Los Quilmeros'}
+    ? {src: urlFor(institucion.bandera).width(720).height(376).url(), alt: 'Bandera de la Agrupación de Historiadores Los Quilmeros'}
+    : {src: '/isotipo.png', alt: 'Bandera de la Agrupación de Historiadores Los Quilmeros'}
 
   return (
     <>
@@ -38,7 +38,7 @@ export default async function InstitucionPage() {
                 .map((parrafo: string, i: number) => <p key={i}>{parrafo}</p>)
             ) : (
               <p>
-                Cargá la historia de la fundación de la asociación desde el panel en <code>/studio</code> — el tipo
+                Cargá la historia de la fundación de la agrupación desde el panel en <code>/studio</code> — el tipo
                 de contenido &quot;Institución&quot; ya está listo.
               </p>
             )}
@@ -86,7 +86,7 @@ export default async function InstitucionPage() {
             </div>
             {!autoridades?.length && (
               <p style={{color: '#5a7186', fontSize: 14}}>
-                Cargá las autoridades de la asociación desde /studio y van a aparecer acá.
+                Cargá las autoridades de la agrupación desde /studio y van a aparecer acá.
               </p>
             )}
           </div>

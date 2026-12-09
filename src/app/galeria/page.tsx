@@ -6,7 +6,7 @@ import {getGaleria} from '@/lib/queries'
 import {armarGaleria} from '@/lib/galeria'
 
 export const metadata: Metadata = {
-  title: 'Galería — Asociación Los Quilmeros',
+  title: 'Galería — Agrupación de Historiadores Los Quilmeros',
   description: 'Fotos históricas del partido de Quilmes: sus localidades, calles, edificios y su gente.',
 }
 

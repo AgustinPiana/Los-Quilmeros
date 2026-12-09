@@ -9,13 +9,13 @@ export default function Footer() {
           <div className="footer-brand">
             <Image
               src="/isotipo.png"
-              alt="Isotipo Asociación Los Quilmeros"
+              alt="Isotipo Agrupación de Historiadores Los Quilmeros"
               width={720}
               height={376}
               style={{height: 46, width: 'auto'}}
             />
             <div>
-              <div className="serif" style={{color: 'var(--marfil)', fontSize: 18}}>Asociación Los Quilmeros</div>
+              <div className="serif" style={{color: 'var(--marfil)', fontSize: 18}}>Agrupación de Historiadores Los Quilmeros</div>
               <p>Investigación, historia y patrimonio del partido de Quilmes.</p>
             </div>
           </div>
@@ -63,7 +63,7 @@ export default function Footer() {
           </div>
         </div>
         <div className="footer-bottom">
-          <span>Asociación de Historiadores &quot;Los Quilmeros&quot;</span>
+          <span>Agrupación de Historiadores Los Quilmeros</span>
           <span>
             Powered by{' '}
             <a href="https://keep-ds.com/" target="_blank" rel="noopener">

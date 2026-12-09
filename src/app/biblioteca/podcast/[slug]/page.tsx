@@ -10,7 +10,7 @@ import {nombreLocalidad} from '@/lib/localidades'
 export async function generateMetadata({params}: {params: {slug: string}}): Promise<Metadata> {
   const ep = await getEpisodioPorSlug(params.slug).catch(() => null)
   return {
-    title: ep ? `${ep.titulo} — Podcast Los Quilmeros` : 'Podcast — Asociación Los Quilmeros',
+    title: ep ? `${ep.titulo} — Podcast Los Quilmeros` : 'Podcast — Agrupación de Historiadores Los Quilmeros',
     description: resumenEpisodio(ep?.descripcion).slice(0, 160) || undefined,
   }
 }
